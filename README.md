@@ -8,7 +8,7 @@
 
 **Fixes after testing**
 - Calla lily can now be grabbed smoothly from anywhere on the flower and cut along the stem
-- 
+
 **Demo Video**
 Showcases the new flower models in an order and the overall working game loop
 https://drive.google.com/file/d/19MSGSAMamI1q5lm3VYWrx2Ykv6gBh5dF/view?usp=sharing
