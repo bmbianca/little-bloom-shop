@@ -244,6 +244,7 @@ MonoBehaviour:
   flowerName: Eucalyptus
   colorName: Green
   meaning: protection, healing
+  isFiller: 1
 --- !u!1 &4649068711951053576
 GameObject:
   m_ObjectHideFlags: 0

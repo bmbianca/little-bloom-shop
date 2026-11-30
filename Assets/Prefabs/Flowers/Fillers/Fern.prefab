@@ -244,6 +244,7 @@ MonoBehaviour:
   flowerName: Fern
   colorName: Green
   meaning: sincerity, shelter
+  isFiller: 1
 --- !u!1 &4649068711951053576
 GameObject:
   m_ObjectHideFlags: 0

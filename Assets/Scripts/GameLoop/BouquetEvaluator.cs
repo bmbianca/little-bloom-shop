@@ -1,5 +1,6 @@
 // Compares the flowers in the bouquet with what the order asks for.
 // 3 stars = every flower fits, 2 stars = at least half fit, 1 star = less than half.
+// Filler plants are just decoration, so they are not counted.
 public static class BouquetEvaluator
 {
     public static int CountFlowers(Bouquet bouquet)
@@ -7,7 +8,7 @@ public static class BouquetEvaluator
         int count = 0;
         for (int i = 0; i < bouquet.flowers.Count; i++)
         {
-            if (bouquet.flowers[i] != null) count++;
+            if (bouquet.flowers[i] != null && !bouquet.flowers[i].isFiller) count++;
         }
         return count;
     }
@@ -18,7 +19,7 @@ public static class BouquetEvaluator
         for (int i = 0; i < bouquet.flowers.Count; i++)
         {
             FlowerItem flower = bouquet.flowers[i];
-            if (flower != null && IsGoodFlower(flower, order)) matches++;
+            if (flower != null && !flower.isFiller && IsGoodFlower(flower, order)) matches++;
         }
         return matches;
     }
