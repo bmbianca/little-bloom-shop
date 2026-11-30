@@ -13,6 +13,13 @@
 Showcases the new flower models in an order and the overall working game loop
 https://drive.google.com/file/d/19MSGSAMamI1q5lm3VYWrx2Ykv6gBh5dF/view?usp=sharing
 
+<img width="300" height="250" alt="image" src="https://github.com/user-attachments/assets/38573b97-76e2-40c2-b646-515395b6794e" />
+<img width="300" height="250" alt="image" src="https://github.com/user-attachments/assets/04c978da-12db-4d2a-81c6-c24483224595" />
+<img width="300" height="250" alt="image" src="https://github.com/user-attachments/assets/154e98b7-973d-42f8-a986-0bd87d20debd" />
+<img width="300" height="250" alt="image" src="https://github.com/user-attachments/assets/48be77d6-7fc9-4ef3-9179-12e1d14b8978" />
+<img width="300" height="250" alt="image" src="https://github.com/user-attachments/assets/3a7039ba-ddd3-428a-8e86-2797eeba0a78" />
+
+
 
 ## WEEK 8 - Progress update - full game loop
 The full game can now be played in `ver2_scene`: open the shop, take 3 orders, deliver the bouquets, get stars, unlock flowers and close at sunset.
