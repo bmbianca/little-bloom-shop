@@ -51,32 +51,34 @@ public class Cuttable : MonoBehaviour
         MeshFilter mf = GetComponent<MeshFilter>();
         if (mf == null || mf.sharedMesh == null) return;
 
-        // Mesh height on Y (2 for a Unity cylinder, 1 for a cube)
+        // Detect which local axis holds the stem length (Y=1 for Unity stems, Z=2 for Blender Z-up stems)
         Bounds meshBounds = mf.sharedMesh.bounds;
-        float meshHeight = meshBounds.size.y;
+        int axis = 1;
+        if (meshBounds.size.x > meshBounds.size.y && meshBounds.size.x >= meshBounds.size.z) axis = 0;
+        else if (meshBounds.size.z > meshBounds.size.y && meshBounds.size.z > meshBounds.size.x) axis = 2;
+
+        float meshHeight = meshBounds.size[axis];
 
         // Scissors position along the stem, in local space
         Vector3 localCut = transform.InverseTransformPoint(cutWorldPosition);
 
         // Bottom and top of the mesh, in local space
-        float localBottomY = meshBounds.min.y;
-        float localTopY = meshBounds.max.y;
+        float localBottom = meshBounds.min[axis];
+        float localTop = meshBounds.max[axis];
 
         // Where the blades hit (0 = bottom, 1 = top)
-        float cutRatio = Mathf.InverseLerp(localBottomY, localTopY, localCut.y);
+        float cutRatio = Mathf.InverseLerp(localBottom, localTop, localCut[axis]);
 
         // Ignore cuts outside the stem
         if (cutRatio <= 0.02f || cutRatio >= 0.95f) return;
 
-        float currentScaleY = transform.localScale.y;
+        float currentScale = transform.localScale[axis];
         float remainingRatio = 1f - cutRatio; // top part that stays
-        float scrapRatio = cutRatio;          // bottom part that falls
 
-        float newScaleY = currentScaleY * remainingRatio;
-        float scrapScaleY = currentScaleY * scrapRatio;
+        float newScale = currentScale * remainingRatio;
 
         // Real length in meters of the part that stays
-        float remainingMeters = newScaleY * meshHeight;
+        float remainingMeters = newScale * meshHeight;
         if (remainingMeters < minLength) return;
 
         // the cut happens: parts listed in removeOnCut disappear
@@ -88,9 +90,14 @@ public class Cuttable : MonoBehaviour
             }
         }
 
+        Vector3 localTopVec = Vector3.zero;
+        localTopVec[axis] = localTop;
+        Vector3 localBottomVec = Vector3.zero;
+        localBottomVec[axis] = localBottom;
+
         // Stem ends in world space, before the cut
-        Vector3 worldTop = transform.TransformPoint(new Vector3(0, localTopY, 0));
-        Vector3 worldBottom = transform.TransformPoint(new Vector3(0, localBottomY, 0));
+        Vector3 worldTop = transform.TransformPoint(localTopVec);
+        Vector3 worldBottom = transform.TransformPoint(localBottomVec);
         Vector3 worldCutPoint = Vector3.Lerp(worldBottom, worldTop, cutRatio);
 
         // Unparent the leaves so they don't stretch when the stem is scaled
@@ -105,9 +112,11 @@ public class Cuttable : MonoBehaviour
         }
 
         // 1. Shrink the top part (from worldCutPoint to worldTop)
-        transform.localScale = new Vector3(transform.localScale.x, newScaleY, transform.localScale.z);
+        Vector3 updatedScale = transform.localScale;
+        updatedScale[axis] = newScale;
+        transform.localScale = updatedScale;
         // keep the top end in place (works for any pivot)
-        transform.position += worldTop - transform.TransformPoint(new Vector3(0, localTopY, 0));
+        transform.position += worldTop - transform.TransformPoint(localTopVec);
 
         // Reattach the leaves (a leaf below the cut falls off)
         foreach (Transform child in children)
@@ -144,10 +153,14 @@ public class Cuttable : MonoBehaviour
         // A Unity cylinder is 2 tall, so scale.y is half the length in meters
         float scrapLengthMeters = Vector3.Distance(worldBottom, worldCutPoint);
         scrap.transform.position = (worldBottom + worldCutPoint) * 0.5f;
-        scrap.transform.rotation = transform.rotation;
+        scrap.transform.rotation = axis == 1
+            ? transform.rotation
+            : Quaternion.FromToRotation(Vector3.up, (worldTop - worldBottom).normalized);
         // Real stem thickness (a Unity cylinder is 1 wide, the stem mesh can be thinner)
-        float width = meshBounds.size.x * transform.lossyScale.x;
-        float depth = meshBounds.size.z * transform.lossyScale.z;
+        int axisA = (axis + 1) % 3;
+        int axisB = (axis + 2) % 3;
+        float width = meshBounds.size[axisA] * transform.lossyScale[axisA];
+        float depth = meshBounds.size[axisB] * transform.lossyScale[axisB];
         if (scrapThickness > 0f) { width = scrapThickness; depth = scrapThickness; }
         scrap.transform.localScale = new Vector3(width, scrapLengthMeters * 0.5f, depth);
 
