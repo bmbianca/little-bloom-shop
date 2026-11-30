@@ -7,6 +7,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Rose_Leaf
+    second: {fileID: 2100000, guid: 78f01eac1afc48629420fb0e99a45be6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Rose_Pink_Petals
     second: {fileID: 2100000, guid: b4b9d4938539b45439295b4191a845d0, type: 2}
   - first:
@@ -24,6 +29,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: Rose_Thorns
     second: {fileID: 2100000, guid: b9db6fb16c14dfb4cb872b94101543f3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Rose_White_Petals
+    second: {fileID: 2100000, guid: 86a06c8d010e42749726a60503ea9259, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
