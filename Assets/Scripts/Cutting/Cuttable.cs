@@ -180,7 +180,8 @@ public class Cuttable : MonoBehaviour
         transform.position += Vector3.up * 0.02f;
         gameObject.name = "Leaf_Scrap";
 
-        ReplaceWithGrabBoxCollider(gameObject, new Vector3(1.5f, 3f, 1.5f));
+        // the box follows the leaf mesh, so modeled leaves don't get a huge collider
+        ReplaceWithGrabBoxCollider(gameObject, new Vector3(1.5f, 3f, 1.5f), true);
         SetupScrapPhysicsAndGrab(gameObject);
     }
 
@@ -231,13 +232,22 @@ public class Cuttable : MonoBehaviour
         }
     }
 
-    private void ReplaceWithGrabBoxCollider(GameObject obj, Vector3 sizeMultiplier)
+    // fitToMesh = true: the multiplier is applied to the mesh size (for modeled meshes, not only 1 m primitives)
+    private void ReplaceWithGrabBoxCollider(GameObject obj, Vector3 sizeMultiplier, bool fitToMesh = false)
     {
         Collider[] oldCols = obj.GetComponents<Collider>();
         foreach (Collider c in oldCols) DestroyImmediate(c);
 
         BoxCollider box = obj.AddComponent<BoxCollider>();
         box.size = sizeMultiplier;
+
+        MeshFilter mf = obj.GetComponent<MeshFilter>();
+        if (fitToMesh && mf != null && mf.sharedMesh != null)
+        {
+            Bounds b = mf.sharedMesh.bounds;
+            box.size = Vector3.Scale(b.size, sizeMultiplier);
+            box.center = b.center;
+        }
     }
 
     private void SetupScrapPhysicsAndGrab(GameObject obj)

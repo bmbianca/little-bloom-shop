@@ -35,11 +35,11 @@ public static class GameLoopBuilder
         new FlowerType("Rose", "Red", "romantic love", new Color(0.85f, 0.1f, 0.15f)),
         new FlowerType("Rose", "Pink", "gratitude, admiration", new Color(1f, 0.6f, 0.75f)),
         new FlowerType("Rose", "Yellow", "friendship, joy", new Color(1f, 0.88f, 0.2f)),
-        new FlowerType("Hyacinth", "Purple", "\"I'm sorry\"", new Color(0.45f, 0.2f, 0.7f)),
-        new FlowerType("Lily", "White", "sympathy", new Color(0.97f, 0.97f, 0.95f)),
-        new FlowerType("Sunflower", "Yellow", "happiness, loyalty", new Color(1f, 0.7f, 0f)),
+        new FlowerType("Lily", "Pink", "admiration, prosperity", new Color(0.96f, 0.62f, 0.75f)),
+        new FlowerType("Calla Lily", "White", "sympathy", new Color(0.97f, 0.97f, 0.95f)),
+        new FlowerType("Lily", "Orange", "pride, celebration", new Color(0.98f, 0.5f, 0.12f)),
         new FlowerType("Lavender", "Purple", "calm, devotion", new Color(0.7f, 0.6f, 0.95f)),
-        new FlowerType("Daisy", "White", "innocence, new beginnings", new Color(1f, 1f, 0.85f)),
+        new FlowerType("Lily", "White", "purity, innocence", new Color(1f, 0.99f, 0.97f)),
         new FlowerType("Tulip", "Red", "declaration of love", new Color(0.95f, 0.3f, 0.2f)),
         new FlowerType("Carnation", "Pink", "a mother's love", new Color(0.95f, 0.45f, 0.6f)),
     };
@@ -362,11 +362,13 @@ public static class GameLoopBuilder
                 flower.meaning = type.meaning;
                 PrefabUtility.RecordPrefabInstancePropertyModifications(flower);
 
-                // greybox color on the flower head
+                // greybox color on the flower head (only for the grey placeholder flowers,
+                // the modeled flowers keep their own materials and textures)
+                bool greybox = IsGreyboxFlower(flower.gameObject);
                 Renderer[] parts = flower.GetComponentsInChildren<Renderer>(true);
                 for (int r = 0; r < parts.Length; r++)
                 {
-                    if (parts[r].name != "Head") continue;
+                    if (!greybox || parts[r].name != "Head") continue;
                     if (headMaterial == null) headMaterial = GetHeadMaterial(type, parts[r].sharedMaterial);
                     Undo.RecordObject(parts[r], "Flower color");
                     parts[r].sharedMaterial = headMaterial;
@@ -412,6 +414,15 @@ public static class GameLoopBuilder
         return lockedGroups.ToArray();
     }
 
+    // True for the grey placeholder flowers (Flower / FlowerPair prefabs)
+    static bool IsGreyboxFlower(GameObject flower)
+    {
+        GameObject source = PrefabUtility.GetCorrespondingObjectFromOriginalSource(flower);
+        if (source == null) return false;
+        string path = AssetDatabase.GetAssetPath(source);
+        return path.EndsWith("/Flower.prefab") || path.EndsWith("/FlowerPair.prefab");
+    }
+
     // The object to move into a locked group: the whole prefab instance (Flower or FlowerPair).
     static GameObject GroupRoot(GameObject flower)
     {
@@ -449,16 +460,16 @@ public static class GameLoopBuilder
             new string[] { "Rose/Pink" }, 0,
             "She'll know exactly what I mean. Thanks!", "I'm not sure this says 'thank you'..."));
         list.Add(MakeOrder("Maria",
-            "I said something hurtful to my best friend. I need to tell her I'm sorry, and that our friendship matters.",
-            new string[] { "Hyacinth/Purple", "Rose/Yellow" }, 0,
-            "I think she'll forgive me now.", "This doesn't feel like an apology..."));
+            "My piano teacher is retiring after 40 years. I want her to know how much I admire her.",
+            new string[] { "Lily/Pink" }, 0,
+            "She'll feel so appreciated, thank you!", "Hmm, this doesn't really say how much I admire her..."));
         list.Add(MakeOrder("Elena",
             "My grandmother passed away last week. I need flowers for the funeral.",
-            new string[] { "Lily/White" }, 0,
+            new string[] { "Calla Lily/White" }, 0,
             "They are beautiful and calm. Thank you.", "These feel too cheerful for a funeral..."));
         list.Add(MakeOrder("Radu",
             "My best friend just got her dream job! Let's celebrate her success.",
-            new string[] { "Sunflower/Yellow", "Rose/Yellow" }, 0,
+            new string[] { "Lily/Orange", "Rose/Yellow" }, 0,
             "So bright and happy, she'll love it!", "Hmm, this doesn't feel like a celebration."));
         list.Add(MakeOrder("Ioana",
             "My sister has her final exams next week and she's really stressed. Something to calm her down.",
@@ -466,7 +477,7 @@ public static class GameLoopBuilder
             "Perfect, this will help her relax.", "I'm not sure this will calm her..."));
         list.Add(MakeOrder("Mihai",
             "My sister just had a baby girl! Something sweet and innocent for the new mom.",
-            new string[] { "Daisy/White" }, 0,
+            new string[] { "Lily/White" }, 0,
             "So sweet, just like the baby!", "Hmm, not quite right for a newborn."));
         list.Add(MakeOrder("Vlad",
             "I have a first date tonight. I want to tell her how I feel, without saying it.",
