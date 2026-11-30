@@ -1,5 +1,19 @@
 # °❀⋆.ೃ࿔*:･ little-bloom-shop °❀⋆.ೃ࿔*:･
 
+## WEEK 9 - New Flower Models
+
+**Flowers**
+- Lavender modeled in Blender
+- White calla lily modeled in Blender, with a painted petal gradient texture and two-sided petals
+
+**Fixes after testing**
+- Calla lily can now be grabbed smoothly from anywhere on the flower and cut along the stem
+- 
+**Demo Video**
+Showcases the new flower models in an order and the overall working game loop
+https://drive.google.com/file/d/19MSGSAMamI1q5lm3VYWrx2Ykv6gBh5dF/view?usp=sharing
+
+
 ## WEEK 8 - Progress update - full game loop
 The full game can now be played in `ver2_scene`: open the shop, take 3 orders, deliver the bouquets, get stars, unlock flowers and close at sunset.
 
