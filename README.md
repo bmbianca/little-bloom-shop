@@ -1,36 +1,56 @@
 # °❀⋆.ೃ࿔*:･ little-bloom-shop °❀⋆.ೃ࿔*:･
 
-## WEEK 6 - Progress update - first interactions
-Everything below is in `ver2_scene` and can be played from start to finish.
+## WEEK 8 - Progress update - full game loop
+The full game can now be played in `ver2_scene`: open the shop, take 3 orders, deliver the bouquets, get stars, unlock flowers and close at sunset.
 
-**Shop and movement (Irina)**
-- XR Origin with controllers, teleport on the floor and snap turn
-- Front wall with the door and two shop windows
-- Open / Closed sign and the score board on the wall
+**Orders and feedback**
+- 9 orders, 3 per day, written in a notebook on the main desk
+- Tap an order to take it: a *TAKEN* stamp appears
+- Leave the bouquet on the desk and ring the bell to deliver it
+- The bouquet is compared with the flowers that fit the order: 3 stars if all match, 2 if at least half match, 1 otherwise
+- The customer answers with a short line, happy or not
 
-**Flowers and bouquet (Andreea)**
-- Flowers that can be picked up from the vases one by one
-- Flowers dropped on the paper join the bouquet
-- The finished bouquet can be lifted as one object
+**Day cycle and progress**
+- Flip the sign to *OPEN* to start the day
+- The sun (directional light) moves after each order, then sunset and the sign goes to *CLOSED*
+- When the shop closes, it cleans itself and the vases refill
+- 3 stars = 100 points, 2 stars = 50 points; at 100 points an empty vase unlocks a new flower
+- The unlock bar never goes down
 
-**Cutting (Bianca)**
-- Scissors you can pick up and close with the trigger
-- Stems, wrapping paper and ribbons can be cut
-- Cut pieces can be thrown in the trash bin, where they disappear
+**Flowers and meanings**
+- Encyclopedia with the meaning of each flower
+- Roses modeled in Blender: one model in red, pink and yellow (switched through materials)
+- Red hibiscus modeled in Blender
+- Two-sided petals, so you can't see inside the flowers in VR
+- The other flowers are still placeholder shapes, with a label and their meaning above the vase
 
-**Wrapping (Olivia)**
-- Wall with paper rolls and ribbon spools
-- Pull paper from a roll and place it on the table
-- Fold the two sides of the paper over the flowers to make the cone
-- Bring a ribbon to the base of the bouquet to tie a bow
-- White outlines show where to place the paper, the flowers and the ribbon
+**Fixes after testing**
+- A grey cone appeared on the table after the first order: the vase refill was also copying the bouquet. Now every order resets the same way and the bouquet returns to the table
+- The text in the notebook kept changing size: it is now fixed
+- Scissors were hard to grab: bigger grab area, they follow the hand directly and the cutting zone is thicker
+- In *Toggle* mode, buttons, the bell and the notebook kept the hand attached: they now release it on their own
+- Flowers rolled off the paper: they now lie flat until the bouquet is wrapped
+- A bouquet placed low on the desk was not detected: the delivery zone is now more tolerant
 
 **How to test**
 1. Open `Assets/Scenes/ver2_scene`.
 2. With keyboard and mouse: choose *Little Bloom > Grab Mode > Toggle*, then press Play.
-3. With a headset: disable *XR Device Simulator*, choose *Little Bloom > Grab Mode > Hold*, then press Play.
+3. With a headset (Meta Quest through Meta Horizon Link, set as the OpenXR runtime): disable *XR Device Simulator*, choose *Little Bloom > Grab Mode > Hold*, then press Play.
 
-**Demo Video Drive Link:**
+**Next steps**
+- Realistic paper that folds with the hands
+- Stem length rules (too short is rejected, too long is trimmed)
+- Replace placeholder shapes with the 6 remaining flower models
+- Sound and effects (order bell, scissors, unlock sparkles)
+- A cozier shop: plants, shelves, lamps
+- Encyclopedia and notebook with turning pages, and a small card attached to the bouquet
+
+**Demo Video:**
+https://youtu.be/3TFZcxbW7lc
+
+═══════════ 𖥸 ══════════════════ 𖥸 ══════════════════ 𖥸 ═══════
+
+**[Week 6]Demo Video Drive Link:**
 https://drive.google.com/file/d/1kdwWvIfW0L2KpiFDxMmt3UxR3OAn-UHC/view?usp=sharing
 
 ═══════════ 𖥸 ══════════════════ 𖥸 ══════════════════ 𖥸 ═══════
