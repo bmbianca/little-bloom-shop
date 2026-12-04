@@ -16,6 +16,7 @@ public class TouchButton : MonoBehaviour
     public Transform pressPart;        // moves down a little when pressed (the bell button)
     public float pressDepth = 0.008f;
     public AudioClip sound;
+    public string feedbackId;          // optional id from FeedbackLibrary (e.g. "bell")
     public float cooldown = 0.5f;      // ignore double presses
 
     XRSimpleInteractable interactable;
@@ -50,6 +51,11 @@ public class TouchButton : MonoBehaviour
         lastPress = Time.time;
 
         if (sound != null) AudioSource.PlayClipAtPoint(sound, transform.position);
+        if (!string.IsNullOrEmpty(feedbackId))
+        {
+            Transform handTransform = args.interactorObject != null ? args.interactorObject.transform : null;
+            Feedback.Play(feedbackId, transform.position, handTransform);
+        }
         if (pressPart != null)
         {
             if (pressAnimation != null) StopCoroutine(pressAnimation);

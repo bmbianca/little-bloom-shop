@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb3bd4647194b664ab015a8b1bce534e, type: 3}
+  m_Name: FeedbackLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::FeedbackLibrary
+  entries:
+  - id: bell
+    clips:
+    - {fileID: 8300000, guid: 0db5ffce4bb12f54b941f7b6c8529dc1, type: 3}
+    volume: 1
+    pitchVariation: 0.02
+    startTime: 0.2
+    vfxPrefab: {fileID: 0}
+    hapticAmplitude: 0
+    hapticDuration: 0
