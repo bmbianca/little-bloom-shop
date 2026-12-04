@@ -692,6 +692,13 @@ MonoBehaviour:
   closedRotationA: {x: 0, y: 0, z: 0}
   closedRotationB: {x: 0, y: 0, z: 0}
   cutZoneTrigger: {fileID: 6055044382382942472}
+  bladeRenderers:
+  - {fileID: 5405215511562839905}
+  - {fileID: 2888334714656455315}
+  glowColor: {r: 1, g: 0.85, b: 0.3, a: 1}
+  glowIntensity: 1.5
+  pulseSpeed: 4
+  glowOnlyWhenHeld: 1
 --- !u!1 &3130593074072182532
 GameObject:
   m_ObjectHideFlags: 0
