@@ -1,13 +1,73 @@
 ﻿using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 public class TrashBin : MonoBehaviour
 {
-    // A cut piece (Scrap) that falls in the bin is destroyed
+    [Tooltip("How far above the rim the throw area goes (long paper or ribbon rests on the rim)")]
+    public float aboveRim = 0.06f;
+
+    // The throw area is the whole bin, plus a bit above the rim
+    void Awake()
+    {
+        Renderer[] parts = GetComponentsInChildren<Renderer>();
+        if (parts.Length == 0) return;
+        Bounds b = parts[0].bounds;
+        for (int i = 1; i < parts.Length; i++) b.Encapsulate(parts[i].bounds);
+
+        GameObject area = new GameObject("ThrowArea");
+        area.transform.SetParent(transform, false);
+        BoxCollider box = area.AddComponent<BoxCollider>();
+        box.isTrigger = true;
+        Vector3 center = transform.InverseTransformPoint(b.center + Vector3.up * aboveRim * 0.5f);
+        Vector3 size = b.size + Vector3.up * aboveRim;
+        Vector3 scale = transform.lossyScale;
+        box.center = center;
+        box.size = new Vector3(size.x / scale.x, size.y / scale.y, size.z / scale.z);
+    }
+
+    // Anything dropped in the bin is thrown away: scraps, flowers, paper, ribbon...
+    // except the scissors. The bouquet is not destroyed (the game needs it):
+    // it is emptied and goes back to the wrapping table.
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Scrap"))
+        ThrowAway(other);
+    }
+
+    private void OnTriggerStay(Collider other)
+    {
+        ThrowAway(other);
+    }
+
+    void ThrowAway(Collider other)
+    {
+        Rigidbody body = other.attachedRigidbody;
+        if (body == null || body.transform.IsChildOf(transform)) return;   // walls, tables, the bin itself
+        GameObject item = body.gameObject;
+
+        // the scissors stay
+        if (item.GetComponentInChildren<ScissorsController>() != null) return;
+
+        // only something the player can hold (or a cut scrap), and only once it is let go
+        XRGrabInteractable grab = item.GetComponent<XRGrabInteractable>();
+        if (grab == null && !item.CompareTag("Scrap")) return;
+        if (grab != null && grab.isSelected) return;
+
+        Bouquet bouquet = item.GetComponent<Bouquet>();
+        if (bouquet != null)
         {
-            Destroy(other.gameObject);
+            ThrowAwayBouquet(bouquet);
+            return;
+        }
+
+        Destroy(item);
+    }
+
+    void ThrowAwayBouquet(Bouquet bouquet)
+    {
+        WrappingStation[] stations = FindObjectsByType<WrappingStation>(FindObjectsSortMode.None);
+        for (int i = 0; i < stations.Length; i++)
+        {
+            if (stations[i].bouquet == bouquet) stations[i].ResetStation();
         }
     }
 

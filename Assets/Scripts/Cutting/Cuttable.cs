@@ -27,6 +27,52 @@ public class Cuttable : MonoBehaviour
 
     private bool isAlreadyScrap = false;
 
+    void Awake()
+    {
+        if (cutType == CutType.Stem) FitStemCollider();
+    }
+
+    // The stem box follows the stem mesh (a curved stem can leave a thin centered box),
+    // and is at least 3 cm thick, so the scissors can always reach it.
+    void FitStemCollider()
+    {
+        BoxCollider box = GetComponent<BoxCollider>();
+        MeshFilter mf = GetComponent<MeshFilter>();
+        if (box == null || mf == null || mf.sharedMesh == null) return;
+
+        Bounds b = mf.sharedMesh.bounds;
+        int axis = StemAxis(b);
+        Vector3 size = b.size;
+        for (int i = 0; i < 3; i++)
+        {
+            if (i == axis) continue;
+            float scale = Mathf.Abs(transform.lossyScale[i]);
+            if (scale < 0.0001f) continue;
+            size[i] = Mathf.Max(size[i], 0.03f / scale);
+        }
+        box.center = b.center;
+        box.size = size;
+    }
+
+    // Which local axis holds the stem length (Y for Unity stems, Z for Blender Z-up stems)
+    static int StemAxis(Bounds b)
+    {
+        if (b.size.x > b.size.y && b.size.x >= b.size.z) return 0;
+        if (b.size.z > b.size.y && b.size.z > b.size.x) return 2;
+        return 1;
+    }
+
+    // Lowest point of the stem in world space (the stem gets shorter when it is cut)
+    public Vector3 StemBottomWorld()
+    {
+        MeshFilter mf = GetComponent<MeshFilter>();
+        if (mf == null || mf.sharedMesh == null) return transform.position;
+        Bounds b = mf.sharedMesh.bounds;
+        Vector3 bottom = b.center;
+        bottom[StemAxis(b)] = b.min[StemAxis(b)];
+        return transform.TransformPoint(bottom);
+    }
+
     public void Cut(Vector3 cutWorldPosition)
     {
         if (isAlreadyScrap || gameObject.CompareTag("Scrap")) return;
@@ -53,9 +99,7 @@ public class Cuttable : MonoBehaviour
 
         // Detect which local axis holds the stem length (Y=1 for Unity stems, Z=2 for Blender Z-up stems)
         Bounds meshBounds = mf.sharedMesh.bounds;
-        int axis = 1;
-        if (meshBounds.size.x > meshBounds.size.y && meshBounds.size.x >= meshBounds.size.z) axis = 0;
-        else if (meshBounds.size.z > meshBounds.size.y && meshBounds.size.z > meshBounds.size.x) axis = 2;
+        int axis = StemAxis(meshBounds);
 
         float meshHeight = meshBounds.size[axis];
 
@@ -100,6 +144,18 @@ public class Cuttable : MonoBehaviour
         Vector3 worldBottom = transform.TransformPoint(localBottomVec);
         Vector3 worldCutPoint = Vector3.Lerp(worldBottom, worldTop, cutRatio);
 
+        // world scale and rotation before the cut (the bottom piece uses them)
+        Vector3 worldScaleBefore = transform.lossyScale;
+        Quaternion worldRotation = transform.rotation;
+        Vector3 worldPositionBefore = transform.position;
+        Vector3 stemDirection = (worldTop - worldBottom).normalized;
+
+        // Best way: split the mesh in two at the cut (nothing gets squeezed).
+        // Only possible if the model has Read/Write on; otherwise the stem is scaled.
+        Mesh topMesh = null;
+        Mesh bottomMesh = null;
+        bool sliced = MeshSlicer.Slice(mf.sharedMesh, axis, Mathf.Lerp(localBottom, localTop, cutRatio), out topMesh, out bottomMesh);
+
         // Unparent the leaves so they don't stretch when the stem is scaled
         Transform[] children = new Transform[transform.childCount];
         for (int i = 0; i < transform.childCount; i++)
@@ -111,17 +167,27 @@ public class Cuttable : MonoBehaviour
             child.SetParent(transform.parent, true);
         }
 
-        // 1. Shrink the top part (from worldCutPoint to worldTop)
-        Vector3 updatedScale = transform.localScale;
-        updatedScale[axis] = newScale;
-        transform.localScale = updatedScale;
-        // keep the top end in place (works for any pivot)
-        transform.position += worldTop - transform.TransformPoint(localTopVec);
+        // 1. The top part stays on the flower
+        if (sliced)
+        {
+            mf.sharedMesh = topMesh;
+            FitStemCollider();
+        }
+        else
+        {
+            // shrink the stem from worldCutPoint to worldTop
+            Vector3 updatedScale = transform.localScale;
+            updatedScale[axis] = newScale;
+            transform.localScale = updatedScale;
+            // keep the top end in place (works for any pivot)
+            transform.position += worldTop - transform.TransformPoint(localTopVec);
+        }
 
         // Reattach the leaves (a leaf below the cut falls off)
         foreach (Transform child in children)
         {
-            if (child.position.y < worldCutPoint.y)
+            // below the cut along the stem (works for a flower held at any angle)
+            if (Vector3.Dot(child.position - worldCutPoint, stemDirection) < 0f)
             {
                 Cuttable childCut = child.GetComponent<Cuttable>();
                 if (childCut != null && childCut.cutType == CutType.Leaf)
@@ -145,26 +211,50 @@ public class Cuttable : MonoBehaviour
             capsule.center = new Vector3(capsule.center.x, (top + newBottom) / 2f, capsule.center.z);
         }
 
-        // 2. Create the bottom piece (from worldBottom to worldCutPoint)
-        GameObject scrap = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-        scrap.name = "Stem_Scrap";
-        CopyMaterial(scrap);
+        // 2. The bottom piece (from worldBottom to worldCutPoint), as thin as the stem and with its look
+        GameObject scrap = new GameObject("Stem_Scrap");
+        MeshFilter scrapFilter = scrap.AddComponent<MeshFilter>();
+        MeshRenderer scrapRenderer = scrap.AddComponent<MeshRenderer>();
+        MeshRenderer myRenderer = GetComponent<MeshRenderer>();
+        if (myRenderer != null) scrapRenderer.sharedMaterials = myRenderer.sharedMaterials;
+        scrap.transform.rotation = worldRotation;
 
-        // A Unity cylinder is 2 tall, so scale.y is half the length in meters
-        float scrapLengthMeters = Vector3.Distance(worldBottom, worldCutPoint);
-        scrap.transform.position = (worldBottom + worldCutPoint) * 0.5f;
-        scrap.transform.rotation = axis == 1
-            ? transform.rotation
-            : Quaternion.FromToRotation(Vector3.up, (worldTop - worldBottom).normalized);
-        // Real stem thickness (a Unity cylinder is 1 wide, the stem mesh can be thinner)
-        int axisA = (axis + 1) % 3;
-        int axisB = (axis + 2) % 3;
-        float width = meshBounds.size[axisA] * transform.lossyScale[axisA];
-        float depth = meshBounds.size[axisB] * transform.lossyScale[axisB];
-        if (scrapThickness > 0f) { width = scrapThickness; depth = scrapThickness; }
-        scrap.transform.localScale = new Vector3(width, scrapLengthMeters * 0.5f, depth);
+        Vector3 scrapScale = worldScaleBefore;
+        if (sliced)
+        {
+            // the real bottom part of the mesh, where it was
+            scrapFilter.sharedMesh = bottomMesh;
+            scrap.transform.localScale = scrapScale;
+            scrap.transform.position = worldPositionBefore;
+        }
+        else
+        {
+            // the same stem mesh, squeezed to the cut length
+            scrapFilter.sharedMesh = mf.sharedMesh;
+            scrapScale[axis] *= cutRatio;
+            if (scrapThickness > 0f)
+            {
+                // optional fixed thickness in meters
+                for (int i = 0; i < 3; i++)
+                {
+                    if (i != axis && meshBounds.size[i] > 0.00001f) scrapScale[i] = scrapThickness / meshBounds.size[i];
+                }
+            }
+            scrap.transform.localScale = scrapScale;
+            // its top end goes exactly where the scissors closed
+            scrap.transform.position += worldCutPoint - scrap.transform.TransformPoint(localTopVec);
+        }
 
-        ReplaceWithGrabBoxCollider(scrap, new Vector3(2.5f, 1.5f, 2.5f));
+        // grab box around the piece, at least 3 cm thick so it is easy to pick up
+        Bounds scrapBounds = scrapFilter.sharedMesh.bounds;
+        BoxCollider scrapBox = scrap.AddComponent<BoxCollider>();
+        Vector3 boxSize = scrapBounds.size;
+        for (int i = 0; i < 3; i++)
+        {
+            if (i != axis && Mathf.Abs(scrapScale[i]) > 0.0001f) boxSize[i] = Mathf.Max(boxSize[i], 0.03f / Mathf.Abs(scrapScale[i]));
+        }
+        scrapBox.center = scrapBounds.center;
+        scrapBox.size = boxSize;
         SetupScrapPhysicsAndGrab(scrap);
     }
 

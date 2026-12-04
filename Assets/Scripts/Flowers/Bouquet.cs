@@ -11,16 +11,6 @@ public class Bouquet : MonoBehaviour
     public bool isTied;
     public string wrapColor = "";
 
-    // Fan tilt of each flower (degrees), in the order they are added
-    static readonly Vector3[] fan =
-    {
-        new Vector3(0, 0, 10),
-        new Vector3(0, 0, -10),
-        new Vector3(-10, 0, 0),
-        new Vector3(10, 0, 0),
-        new Vector3(0, 0, 0),
-    };
-
     public bool AddFlower(FlowerItem flower)
     {
         if (flower == null || flowers.Contains(flower)) return false;
@@ -90,18 +80,114 @@ public class Bouquet : MonoBehaviour
         if (stillUnder > 0f) flower.transform.position += Vector3.up * stillUnder;
     }
 
-    // When the paper is wrapped: the flowers go into the cone, stems at the base, tilted like a fan.
+    [Header("Cone (bouquet local space)")]
+    public float coneRimHeight = 0.30f;    // top edge of the paper cone
+    public float stemsMeetHeight = 0.05f;  // all stems cross here, low in the cone (like a tied bouquet)
+
+    // When the paper is wrapped: the flowers go deep into the cone, only the heads come out
+    // (1-4 cm above the paper edge). One flower in the middle, the others in rings around it.
+    // Works for any number of flowers and any stem length (cut or not).
     public void ArrangeInCone()
     {
+        // the space one head needs in a ring (the biggest head decides)
+        float headWidth = 0.04f;
         for (int i = 0; i < flowers.Count; i++)
         {
-            FlowerItem flower = flowers[i];
-            if (flower == null) continue;
-            flower.transform.localRotation = Quaternion.Euler(fan[i % fan.Length]);
-            // a cut flower has a shorter stem: move it down so the stem still starts at the base
-            float stemBottom = StemBottom(flower);
-            flower.transform.localPosition = new Vector3(0, 0.02f, 0) - flower.transform.localRotation * new Vector3(0, stemBottom, 0);
+            if (flowers[i] != null) headWidth = Mathf.Max(headWidth, HeadWidth(flowers[i]));
         }
+        float spacing = headWidth * 0.8f;   // heads may touch a little, like in a real bouquet
+
+        Vector3 meetPoint = new Vector3(0, stemsMeetHeight, 0);
+        int index = 0;
+        int ring = 0;
+        int placed = 0;
+        int count = CountFlowers();
+
+        while (placed < count)
+        {
+            // ring 0 = the middle flower, ring 1 = 6 around it, ring 2 = 12 ...
+            float radius = ring * spacing;
+            int capacity = ring == 0 ? 1 : Mathf.Max(1, Mathf.FloorToInt(2f * Mathf.PI * radius / spacing));
+            int inThisRing = Mathf.Min(capacity, count - placed);
+
+            // outer rings sit a bit lower: the middle head is 4 cm above the rim, the outside ones 1-2 cm
+            float headHeight = coneRimHeight + Mathf.Max(0.01f, 0.04f - ring * 0.015f);
+            float tilt = Mathf.Atan2(radius, headHeight - stemsMeetHeight) * Mathf.Rad2Deg;
+
+            for (int k = 0; k < inThisRing; k++)
+            {
+                // next flower that still exists
+                while (flowers[index] == null) index++;
+                FlowerItem flower = flowers[index];
+                index++;
+
+                float angle = 360f * k / inThisRing + ring * 30f;
+                Quaternion rotation = Quaternion.AngleAxis(angle, Vector3.up) * Quaternion.AngleAxis(tilt, Vector3.right);
+                // the flower turns around its stem too, so the heads don't all face the same way
+                flower.transform.localRotation = rotation * Quaternion.AngleAxis(angle, Vector3.up);
+
+                // the stem line passes through the meeting point...
+                flower.transform.localPosition = meetPoint;
+                // ...then the flower slides along its stem until the head is at the right height
+                float headLow = HeadLowestLocal(flower);
+                Vector3 along = rotation * Vector3.up;
+                flower.transform.localPosition = meetPoint + along * ((headHeight - headLow) / along.y);
+            }
+
+            placed += inThisRing;
+            ring++;
+        }
+    }
+
+    int CountFlowers()
+    {
+        int n = 0;
+        for (int i = 0; i < flowers.Count; i++) if (flowers[i] != null) n++;
+        return n;
+    }
+
+    // Renderers of the flower head (or the whole flower if it has no "Head")
+    static Renderer[] HeadRenderers(FlowerItem flower)
+    {
+        Transform head = flower.transform.Find("Head");
+        return head != null ? head.GetComponentsInChildren<Renderer>() : flower.GetComponentsInChildren<Renderer>();
+    }
+
+    // Width of the head across the stem, in meters
+    static float HeadWidth(FlowerItem flower)
+    {
+        Bounds b = BoundsIn(flower.transform, HeadRenderers(flower));
+        return Mathf.Max(b.size.x, b.size.z);
+    }
+
+    // Lowest point of the head, in bouquet space
+    float HeadLowestLocal(FlowerItem flower)
+    {
+        return BoundsIn(transform, HeadRenderers(flower)).min.y;
+    }
+
+    // Bounds of some meshes, measured in the space of "space" (real mesh size, not world boxes)
+    static Bounds BoundsIn(Transform space, Renderer[] parts)
+    {
+        bool first = true;
+        Bounds result = new Bounds();
+        for (int i = 0; i < parts.Length; i++)
+        {
+            MeshFilter mf = parts[i].GetComponent<MeshFilter>();
+            if (mf == null || mf.sharedMesh == null) continue;
+            Bounds mb = mf.sharedMesh.bounds;
+            for (int c = 0; c < 8; c++)
+            {
+                Vector3 corner = new Vector3(
+                    (c & 1) == 0 ? mb.min.x : mb.max.x,
+                    (c & 2) == 0 ? mb.min.y : mb.max.y,
+                    (c & 4) == 0 ? mb.min.z : mb.max.z);
+                Vector3 p = space.InverseTransformPoint(parts[i].transform.TransformPoint(corner));
+                if (first) { result = new Bounds(p, Vector3.zero); first = false; }
+                else result.Encapsulate(p);
+            }
+        }
+        return result;
     }
 
     static Vector3 Flat(Vector3 v)
@@ -132,11 +218,7 @@ public class Bouquet : MonoBehaviour
         for (int i = 0; i < parts.Length; i++)
         {
             if (parts[i].cutType != Cuttable.CutType.Stem) continue;
-            MeshFilter mf = parts[i].GetComponent<MeshFilter>();
-            if (mf == null || mf.sharedMesh == null) continue;
-
-            Vector3 bottom = parts[i].transform.TransformPoint(new Vector3(0, mf.sharedMesh.bounds.min.y, 0));
-            return flower.transform.InverseTransformPoint(bottom).y;
+            return flower.transform.InverseTransformPoint(parts[i].StemBottomWorld()).y;
         }
         return 0f;
     }

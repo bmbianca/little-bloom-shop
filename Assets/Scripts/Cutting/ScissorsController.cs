@@ -70,51 +70,50 @@ public class ScissorsController : MonoBehaviour
             QueryTriggerInteraction.Collide
         );
 
-        Cuttable leafCandidate = null;
-        Cuttable otherCandidate = null;
+        // Pick what is closest to the middle of the blades.
+        // A stem right between the blades wins over a leaf growing next to it,
+        // so a leaf close by doesn't "steal" the cut from the stem.
+        Cuttable bestStem = null;
+        float bestStemDistance = float.MaxValue;
+        Cuttable bestOther = null;
+        float bestOtherDistance = float.MaxValue;
 
         foreach (Collider hit in hits)
         {
             if (hit.transform.IsChildOf(transform) || hit.CompareTag("Scrap")) continue;
 
-            // 1. Check the object that was hit
             Cuttable c = hit.GetComponent<Cuttable>();
-            if (c != null && !c.CompareTag("Scrap"))
-            {
-                if (c.cutType == Cuttable.CutType.Leaf)
-                {
-                    leafCandidate = c;
-                    break;
-                }
-                else if (otherCandidate == null)
-                {
-                    otherCandidate = c;
-                }
-            }
+            if (c == null || c.CompareTag("Scrap") || !c.enabled) continue;
 
-            // 2. If it is a stem, check for a leaf right next to the blades
-            Cuttable[] childCuttables = hit.GetComponentsInChildren<Cuttable>();
-            foreach (Cuttable child in childCuttables)
+            float distance = DistanceTo(hit, exactCutPoint);
+            if (c.cutType == Cuttable.CutType.Stem)
             {
-                if (child.cutType == Cuttable.CutType.Leaf && !child.CompareTag("Scrap"))
-                {
-                    if (Vector3.Distance(child.transform.position, exactCutPoint) < 0.06f)
-                    {
-                        leafCandidate = child;
-                        break;
-                    }
-                }
+                if (distance < bestStemDistance) { bestStem = c; bestStemDistance = distance; }
+            }
+            else if (distance < bestOtherDistance)
+            {
+                bestOther = c;
+                bestOtherDistance = distance;
             }
         }
 
-        if (leafCandidate != null)
+        // the stem is between the blades (within 1 cm), or nothing else is closer
+        if (bestStem != null && (bestStemDistance <= 0.01f || bestStemDistance <= bestOtherDistance))
         {
-            leafCandidate.Cut(exactCutPoint);
+            bestStem.Cut(exactCutPoint);
         }
-        else if (otherCandidate != null)
+        else if (bestOther != null)
         {
-            otherCandidate.Cut(exactCutPoint);
+            bestOther.Cut(exactCutPoint);
         }
+    }
+
+    // Distance from a point to a collider (0 if the point is inside)
+    static float DistanceTo(Collider col, Vector3 point)
+    {
+        bool canUseClosestPoint = !(col is MeshCollider) || ((MeshCollider)col).convex;
+        Vector3 closest = canUseClosestPoint ? col.ClosestPoint(point) : col.bounds.ClosestPoint(point);
+        return Vector3.Distance(closest, point);
     }
 
     public void OnScissorsOpened(DeactivateEventArgs args)
