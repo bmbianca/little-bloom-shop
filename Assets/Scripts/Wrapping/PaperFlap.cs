@@ -1,7 +1,6 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
-using UnityEngine.XR.Interaction.Toolkit.Inputs.Haptics;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
@@ -133,8 +132,8 @@ public class PaperFlap : MonoBehaviour
         {
             StartCoroutine(MoveTo(maxAngle, true));
 
-            HapticImpulsePlayer haptics = releasedHand.transform.GetComponentInParent<HapticImpulsePlayer>();
-            if (haptics != null) haptics.SendHapticImpulse(0.3f, 0.06f);
+            // paper sound + small vibration in that hand
+            Feedback.Play("flap_fold", transform.position, releasedHand.transform);
         }
         else
         {

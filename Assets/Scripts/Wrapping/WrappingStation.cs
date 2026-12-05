@@ -172,6 +172,7 @@ public class WrappingStation : MonoBehaviour
             }
         }
         laidPaper.SetActive(true);
+        Feedback.Play("paper_place", laidPaper.transform.position);
     }
 
     // ---------- 2. flaps folded ----------
@@ -200,6 +201,7 @@ public class WrappingStation : MonoBehaviour
         if (wrapConeCollider != null) wrapConeCollider.enabled = true;
         if (wrapConeGrow != null) wrapConeGrow.Play();
         if (puffEffect != null) puffEffect.Play();
+        Feedback.Play("cone_done", wrapCone.bounds.center);
 
         bouquet.isWrapped = true;
         bouquet.wrapColor = paperColor;
@@ -304,6 +306,7 @@ public class WrappingStation : MonoBehaviour
         bouquet.isTied = true;
 
         if (doneEffect != null) doneEffect.Play();
+        Feedback.Play("ribbon_tied", ribbonBow.transform.position);
 
         // the bouquet is done and can be picked up
         if (bouquetGrab != null) bouquetGrab.enabled = true;
