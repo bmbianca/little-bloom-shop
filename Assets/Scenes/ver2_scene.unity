@@ -39723,6 +39723,64 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2378491735758747603, guid: c4cd7f9c27251e642ba36c220b7f7110, type: 3}
   m_PrefabInstance: {fileID: 1377512864}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1383561313
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1383561315}
+  - component: {fileID: 1383561314}
+  m_Layer: 0
+  m_Name: ShopAmbience
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1383561314
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1383561313}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec2680ff7ea34b343a2880cef4766bc7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnvironmentAudio
+  musicTracks:
+  - {fileID: 8300000, guid: 8e87a6e3bb6f1cb4db4e6fae8102b645, type: 3}
+  - {fileID: 8300000, guid: 204d57fe02b899e4aa8b7e4cdb8cb3f8, type: 3}
+  - {fileID: 8300000, guid: 7443b1695bce4c7429702891ed9e5bcd, type: 3}
+  - {fileID: 8300000, guid: feec98f2d44a85f4c90756e556f26f8f, type: 3}
+  - {fileID: 8300000, guid: fc984432405c61649a22ad251c67d8ae, type: 3}
+  musicVolume: 0.45
+  trackFadeOutDuration: 3
+  gapBetweenTracks: 0.4
+  birdsAmbience: {fileID: 8300000, guid: fc53cf2b8bd142248a10ef5c4582e0ed, type: 3}
+  birdsVolume: 0.14
+  birdsFadeDuration: 2.5
+  birdsActiveOrders: 2
+  gameLoop: {fileID: 301943764}
+--- !u!4 &1383561315
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1383561313}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1392425221
 GameObject:
   m_ObjectHideFlags: 0
@@ -64418,3 +64476,4 @@ SceneRoots:
   - {fileID: 3130001135847796220}
   - {fileID: 301943765}
   - {fileID: 1859527503}
+  - {fileID: 1383561315}
