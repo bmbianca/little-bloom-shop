@@ -82,7 +82,13 @@ public class ScissorsController : MonoBehaviour
         if (halfA != null) halfA.localEulerAngles = closedRotationA;
         if (halfB != null) halfB.localEulerAngles = closedRotationB;
 
-        if (cutZoneTrigger == null) return;
+        Transform hand = args != null && args.interactorObject != null ? args.interactorObject.transform : null;
+
+        if (cutZoneTrigger == null)
+        {
+            Feedback.Play("cut_empty", transform.position, hand);
+            return;
+        }
 
         int hitCount = OverlapCutZone(out Vector3 exactCutPoint);
 
@@ -111,15 +117,19 @@ public class ScissorsController : MonoBehaviour
             }
         }
 
+        string feedbackId = "cut_empty";
+
         // the stem is between the blades (within 1 cm), or nothing else is closer
         if (bestStem != null && (bestStemDistance <= 0.01f || bestStemDistance <= bestOtherDistance))
         {
-            bestStem.Cut(exactCutPoint);
+            if (bestStem.Cut(exactCutPoint)) feedbackId = "cut_stem";
         }
-        else if (bestOther != null)
+        else if (bestOther != null && bestOther.Cut(exactCutPoint))
         {
-            bestOther.Cut(exactCutPoint);
+            feedbackId = bestOther.cutType == Cuttable.CutType.Leaf ? "cut_leaf" : "cut_stem";
         }
+
+        Feedback.Play(feedbackId, exactCutPoint, hand);
     }
 
     bool HasStemInCutZone()

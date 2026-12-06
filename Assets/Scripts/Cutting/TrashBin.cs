@@ -1,10 +1,15 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 public class TrashBin : MonoBehaviour
 {
     [Tooltip("How far above the rim the throw area goes (long paper or ribbon rests on the rim)")]
     public float aboveRim = 0.06f;
+
+    readonly HashSet<GameObject> thrownItems = new HashSet<GameObject>();
+    Bouquet lastThrownBouquet;
+    int lastThrownBouquetFrame = -1;
 
     // The throw area is the whole bin, plus a bit above the rim
     void Awake()
@@ -55,10 +60,19 @@ public class TrashBin : MonoBehaviour
         Bouquet bouquet = item.GetComponent<Bouquet>();
         if (bouquet != null)
         {
+            if (bouquet == lastThrownBouquet && Time.frameCount == lastThrownBouquetFrame) return;
+            lastThrownBouquet = bouquet;
+            lastThrownBouquetFrame = Time.frameCount;
+
+            Feedback.Play("trash_throw", item.transform.position);
             ThrowAwayBouquet(bouquet);
             return;
         }
 
+        thrownItems.RemoveWhere(x => x == null);
+        if (!thrownItems.Add(item)) return;
+
+        Feedback.Play("trash_throw", item.transform.position);
         Destroy(item);
     }
 
