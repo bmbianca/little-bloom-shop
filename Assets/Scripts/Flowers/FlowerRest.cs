@@ -8,11 +8,14 @@ public class FlowerRest : MonoBehaviour
 {
     Rigidbody rb;
     XRGrabInteractable grab;
+    FlowerItem flower;
+    bool takenFromVase;
 
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
         grab = GetComponent<XRGrabInteractable>();
+        flower = GetComponent<FlowerItem>();
         rb.constraints = RigidbodyConstraints.FreezeAll;
         grab.selectEntered.AddListener(OnGrabbed);
     }
@@ -25,5 +28,11 @@ public class FlowerRest : MonoBehaviour
     void OnGrabbed(SelectEnterEventArgs args)
     {
         rb.constraints = RigidbodyConstraints.None;
+        if (!takenFromVase && flower != null)
+        {
+            takenFromVase = true;
+            Transform hand = args.interactorObject != null ? args.interactorObject.transform : null;
+            Feedback.Play("flower_grab", flower.HeadCenter(), hand);
+        }
     }
 }

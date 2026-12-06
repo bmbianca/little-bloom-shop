@@ -18,8 +18,35 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 0db5ffce4bb12f54b941f7b6c8529dc1, type: 3}
     volume: 1
     pitchVariation: 0.02
-    startTime: 0.2
+    startTime: 2
     vfxPrefab: {fileID: 0}
+    hapticAmplitude: 0
+    hapticDuration: 0
+  - id: flower_grab
+    clips:
+    - {fileID: 8300000, guid: 8c929a53c380c71478b6b17daa5a23a6, type: 3}
+    volume: 1
+    pitchVariation: 0.02
+    startTime: 0
+    vfxPrefab: {fileID: 6971408555833935730, guid: 3328fe1124911034a82e8f74b5a736b3, type: 3}
+    hapticAmplitude: 0.15
+    hapticDuration: 0.04
+  - id: flower_place
+    clips:
+    - {fileID: 8300000, guid: 4962811288032624180a9571fb082e25, type: 3}
+    volume: 1
+    pitchVariation: 0.02
+    startTime: 0
+    vfxPrefab: {fileID: 7415168321283975604, guid: f698b0cd172cc9d468f29b2de3740cf9, type: 3}
+    hapticAmplitude: 0
+    hapticDuration: 0
+  - id: vase_restock
+    clips:
+    - {fileID: 8300000, guid: e9078956f10e9884693713a38359cb12, type: 3}
+    volume: 1
+    pitchVariation: 0
+    startTime: 0
+    vfxPrefab: {fileID: 7415168321283975604, guid: f698b0cd172cc9d468f29b2de3740cf9, type: 3}
     hapticAmplitude: 0
     hapticDuration: 0
   - id: paper_tear
@@ -79,3 +106,39 @@ MonoBehaviour:
     vfxPrefab: {fileID: 7415168321283975604, guid: f698b0cd172cc9d468f29b2de3740cf9, type: 3}
     hapticAmplitude: 0.35
     hapticDuration: 0.08
+  - id: cut_stem
+    clips:
+    - {fileID: 8300000, guid: 5d947b67f3e91b6478524eb54a60b675, type: 3}
+    volume: 0.656
+    pitchVariation: 0.02
+    startTime: 0
+    vfxPrefab: {fileID: 1809171107685747697, guid: 1c86567f6e3d0aa429a25422711eeac8, type: 3}
+    hapticAmplitude: 0.35
+    hapticDuration: 0.05
+  - id: cut_leaf
+    clips:
+    - {fileID: 8300000, guid: bce6f66d9c34874428dc3aa9d03efb9c, type: 3}
+    volume: 0.616
+    pitchVariation: 0.02
+    startTime: 0
+    vfxPrefab: {fileID: 6971408555833935730, guid: 3344c0a138aa84f44bf92b7e21369b41, type: 3}
+    hapticAmplitude: 0.2
+    hapticDuration: 0.04
+  - id: cut_empty
+    clips:
+    - {fileID: 8300000, guid: 103563eb56aed3d45ae6fc483dddb9fc, type: 3}
+    volume: 0.616
+    pitchVariation: 0.02
+    startTime: 6
+    vfxPrefab: {fileID: 0}
+    hapticAmplitude: 0.1
+    hapticDuration: 0.03
+  - id: trash_throw
+    clips:
+    - {fileID: 8300000, guid: 86afa2a8e7f924b4e8de97ec4afbe674, type: 3}
+    volume: 0.404
+    pitchVariation: 0.04
+    startTime: 13
+    vfxPrefab: {fileID: 42717468269149828, guid: 8d0c3ae6c727f654bba62f8f5088d1d4, type: 3}
+    hapticAmplitude: 0
+    hapticDuration: 0

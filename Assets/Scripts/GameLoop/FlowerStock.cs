@@ -49,6 +49,8 @@ public class FlowerStock : MonoBehaviour
 
     public void Restock()
     {
+        bool restockedAny = false;
+
         for (int i = 0; i < slots.Count; i++)
         {
             Slot slot = slots[i];
@@ -62,9 +64,22 @@ public class FlowerStock : MonoBehaviour
             flower.transform.localPosition = slot.localPosition;
             flower.transform.localRotation = slot.localRotation;
             flower.SetActive(true);
+
+            FlowerItem flowerItem = flower.GetComponent<FlowerItem>();
+            Vector3 fxPos = flowerItem != null ? flowerItem.HeadCenter() : flower.transform.position;
+
             if (flower.GetComponent<GrowIn>() == null) flower.AddComponent<GrowIn>();
 
             slot.current = flower;
+            if (!restockedAny)
+            {
+                restockedAny = true;
+                Feedback.Play("vase_restock", fxPos);
+            }
+            else
+            {
+                Feedback.PlayVfx("vase_restock", fxPos);
+            }
         }
     }
 

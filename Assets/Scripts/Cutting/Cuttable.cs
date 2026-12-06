@@ -73,29 +73,29 @@ public class Cuttable : MonoBehaviour
         return transform.TransformPoint(bottom);
     }
 
-    public void Cut(Vector3 cutWorldPosition)
+    public bool Cut(Vector3 cutWorldPosition)
     {
-        if (isAlreadyScrap || gameObject.CompareTag("Scrap")) return;
+        if (isAlreadyScrap || gameObject.CompareTag("Scrap")) return false;
 
         switch (cutType)
         {
             case CutType.Stem:
-                CutStemExact(cutWorldPosition);
-                break;
+                return CutStemExact(cutWorldPosition);
             case CutType.Leaf:
-                CutLeaf();
-                break;
+                return CutLeaf();
             case CutType.WrappingPaper:
             case CutType.Ribbon:
                 CutFlatObject();
-                break;
+                return true;
+            default:
+                return false;
         }
     }
 
-    private void CutStemExact(Vector3 cutWorldPosition)
+    private bool CutStemExact(Vector3 cutWorldPosition)
     {
         MeshFilter mf = GetComponent<MeshFilter>();
-        if (mf == null || mf.sharedMesh == null) return;
+        if (mf == null || mf.sharedMesh == null) return false;
 
         // Detect which local axis holds the stem length (Y=1 for Unity stems, Z=2 for Blender Z-up stems)
         Bounds meshBounds = mf.sharedMesh.bounds;
@@ -114,7 +114,7 @@ public class Cuttable : MonoBehaviour
         float cutRatio = Mathf.InverseLerp(localBottom, localTop, localCut[axis]);
 
         // Ignore cuts outside the stem
-        if (cutRatio <= 0.02f || cutRatio >= 0.95f) return;
+        if (cutRatio <= 0.02f || cutRatio >= 0.95f) return false;
 
         float currentScale = transform.localScale[axis];
         float remainingRatio = 1f - cutRatio; // top part that stays
@@ -123,7 +123,7 @@ public class Cuttable : MonoBehaviour
 
         // Real length in meters of the part that stays
         float remainingMeters = newScale * meshHeight;
-        if (remainingMeters < minLength) return;
+        if (remainingMeters < minLength) return false;
 
         // the cut happens: parts listed in removeOnCut disappear
         if (removeOnCut != null)
@@ -256,11 +256,12 @@ public class Cuttable : MonoBehaviour
         scrapBox.center = scrapBounds.center;
         scrapBox.size = boxSize;
         SetupScrapPhysicsAndGrab(scrap);
+        return true;
     }
 
-    public void CutLeaf()
+    public bool CutLeaf()
     {
-        if (isAlreadyScrap) return;
+        if (isAlreadyScrap) return false;
         isAlreadyScrap = true;
 
         Vector3 worldScale = transform.lossyScale;
@@ -273,6 +274,7 @@ public class Cuttable : MonoBehaviour
         // the box follows the leaf mesh, so modeled leaves don't get a huge collider
         ReplaceWithGrabBoxCollider(gameObject, new Vector3(1.5f, 3f, 1.5f), true);
         SetupScrapPhysicsAndGrab(gameObject);
+        return true;
     }
 
     private void CutFlatObject()

@@ -19,11 +19,22 @@ public class ScissorsController : MonoBehaviour
     [Header("Cut detection")]
     public Collider cutZoneTrigger;
 
+    [Header("Blade glow")]
+    public Renderer[] bladeRenderers;
+    public Color glowColor = new Color(1f, 0.85f, 0.3f);
+    public float glowIntensity = 1.5f;
+    public float pulseSpeed = 4f;
+    public bool glowOnlyWhenHeld = true;
+
 #if UNITY_6000_0_OR_NEWER
     private XRGrabInteractable grabInteractable;
 #else
     private UnityEngine.XR.Interaction.Toolkit.XRGrabInteractable grabInteractable;
 #endif
+
+    private readonly Collider[] hitBuffer = new Collider[32];
+    private Material[] bladeMaterials;
+    private bool isGlowing;
 
     void Awake()
     {
@@ -38,6 +49,32 @@ public class ScissorsController : MonoBehaviour
             grabInteractable.activated.AddListener(OnScissorsClosed);
             grabInteractable.deactivated.AddListener(OnScissorsOpened);
         }
+
+        InitBladeMaterials();
+    }
+
+    void OnDestroy()
+    {
+        if (grabInteractable != null)
+        {
+            grabInteractable.activated.RemoveListener(OnScissorsClosed);
+            grabInteractable.deactivated.RemoveListener(OnScissorsOpened);
+        }
+
+        if (bladeMaterials == null) return;
+        for (int i = 0; i < bladeMaterials.Length; i++)
+        {
+            if (bladeMaterials[i] != null) Destroy(bladeMaterials[i]);
+        }
+    }
+
+    void Update()
+    {
+        if (bladeMaterials == null || bladeMaterials.Length == 0 || cutZoneTrigger == null) return;
+
+        bool canGlow = !glowOnlyWhenHeld || grabInteractable == null || grabInteractable.isSelected;
+        bool stemBetweenBlades = canGlow && HasStemInCutZone();
+        UpdateBladeGlow(stemBetweenBlades);
     }
 
     public void OnScissorsClosed(ActivateEventArgs args)
@@ -45,10 +82,71 @@ public class ScissorsController : MonoBehaviour
         if (halfA != null) halfA.localEulerAngles = closedRotationA;
         if (halfB != null) halfB.localEulerAngles = closedRotationB;
 
-        if (cutZoneTrigger == null) return;
+        Transform hand = args != null && args.interactorObject != null ? args.interactorObject.transform : null;
 
+        if (cutZoneTrigger == null)
+        {
+            Feedback.Play("cut_empty", transform.position, hand);
+            return;
+        }
+
+        int hitCount = OverlapCutZone(out Vector3 exactCutPoint);
+
+        // Pick what is closest to the middle of the blades.
+        // A stem right between the blades wins over a leaf growing next to it,
+        // so a leaf close by doesn't "steal" the cut from the stem.
+        Cuttable bestStem = null;
+        float bestStemDistance = float.MaxValue;
+        Cuttable bestOther = null;
+        float bestOtherDistance = float.MaxValue;
+
+        for (int i = 0; i < hitCount; i++)
+        {
+            Cuttable c = GetValidCuttable(hitBuffer[i]);
+            if (c == null) continue;
+
+            float distance = DistanceTo(hitBuffer[i], exactCutPoint);
+            if (c.cutType == Cuttable.CutType.Stem)
+            {
+                if (distance < bestStemDistance) { bestStem = c; bestStemDistance = distance; }
+            }
+            else if (distance < bestOtherDistance)
+            {
+                bestOther = c;
+                bestOtherDistance = distance;
+            }
+        }
+
+        string feedbackId = "cut_empty";
+
+        // the stem is between the blades (within 1 cm), or nothing else is closer
+        if (bestStem != null && (bestStemDistance <= 0.01f || bestStemDistance <= bestOtherDistance))
+        {
+            if (bestStem.Cut(exactCutPoint)) feedbackId = "cut_stem";
+        }
+        else if (bestOther != null && bestOther.Cut(exactCutPoint))
+        {
+            feedbackId = bestOther.cutType == Cuttable.CutType.Leaf ? "cut_leaf" : "cut_stem";
+        }
+
+        Feedback.Play(feedbackId, exactCutPoint, hand);
+    }
+
+    bool HasStemInCutZone()
+    {
+        int hitCount = OverlapCutZone(out _);
+        for (int i = 0; i < hitCount; i++)
+        {
+            Cuttable c = GetValidCuttable(hitBuffer[i]);
+            if (c != null && c.cutType == Cuttable.CutType.Stem) return true;
+        }
+        return false;
+    }
+
+    int OverlapCutZone(out Vector3 exactCutPoint)
+    {
         // Center of the cut zone in world space
-        Vector3 exactCutPoint = cutZoneTrigger.bounds.center;
+        exactCutPoint = cutZoneTrigger.bounds.center;
 
         // Real cut zone box, rotated with the scissors
         // (bounds.extents is world-aligned; rotating it again gives a bigger, wrong box)
@@ -61,50 +159,60 @@ public class ScissorsController : MonoBehaviour
             halfSize = new Vector3(Mathf.Abs(halfSize.x), Mathf.Abs(halfSize.y), Mathf.Abs(halfSize.z));
         }
 
-        // Find every collider in the zone, triggers included
-        Collider[] hits = Physics.OverlapBox(
+        return Physics.OverlapBoxNonAlloc(
             exactCutPoint,
             halfSize,
+            hitBuffer,
             cutZoneTrigger.transform.rotation,
             ~0,
             QueryTriggerInteraction.Collide
         );
+    }
 
-        // Pick what is closest to the middle of the blades.
-        // A stem right between the blades wins over a leaf growing next to it,
-        // so a leaf close by doesn't "steal" the cut from the stem.
-        Cuttable bestStem = null;
-        float bestStemDistance = float.MaxValue;
-        Cuttable bestOther = null;
-        float bestOtherDistance = float.MaxValue;
+    Cuttable GetValidCuttable(Collider hit)
+    {
+        if (hit == null || hit.transform.IsChildOf(transform) || hit.CompareTag("Scrap")) return null;
+        Cuttable c = hit.GetComponent<Cuttable>();
+        if (c == null || c.CompareTag("Scrap") || !c.enabled) return null;
+        return c;
+    }
 
-        foreach (Collider hit in hits)
+    void InitBladeMaterials()
+    {
+        if (bladeRenderers == null || bladeRenderers.Length == 0) return;
+
+        bladeMaterials = new Material[bladeRenderers.Length];
+        for (int i = 0; i < bladeRenderers.Length; i++)
         {
-            if (hit.transform.IsChildOf(transform) || hit.CompareTag("Scrap")) continue;
+            if (bladeRenderers[i] == null) continue;
+            // .material creates an instance per blade so shared Graybox_Wrapping.mat is not modified
+            Material mat = bladeRenderers[i].material;
+            mat.EnableKeyword("_EMISSION");
+            mat.SetColor("_EmissionColor", Color.black);
+            bladeMaterials[i] = mat;
+        }
+    }
 
-            Cuttable c = hit.GetComponent<Cuttable>();
-            if (c == null || c.CompareTag("Scrap") || !c.enabled) continue;
-
-            float distance = DistanceTo(hit, exactCutPoint);
-            if (c.cutType == Cuttable.CutType.Stem)
-            {
-                if (distance < bestStemDistance) { bestStem = c; bestStemDistance = distance; }
-            }
-            else if (distance < bestOtherDistance)
-            {
-                bestOther = c;
-                bestOtherDistance = distance;
-            }
+    void UpdateBladeGlow(bool active)
+    {
+        if (!active)
+        {
+            if (!isGlowing) return;
+            isGlowing = false;
+            SetBladeEmission(Color.black);
+            return;
         }
 
-        // the stem is between the blades (within 1 cm), or nothing else is closer
-        if (bestStem != null && (bestStemDistance <= 0.01f || bestStemDistance <= bestOtherDistance))
+        isGlowing = true;
+        float pulse = pulseSpeed > 0f ? Mathf.Lerp(0.75f, 1f, 0.5f + 0.5f * Mathf.Sin(Time.time * pulseSpeed)) : 1f;
+        SetBladeEmission(glowColor * (glowIntensity * pulse));
+    }
+
+    void SetBladeEmission(Color emission)
+    {
+        for (int i = 0; i < bladeMaterials.Length; i++)
         {
-            bestStem.Cut(exactCutPoint);
-        }
-        else if (bestOther != null)
-        {
-            bestOther.Cut(exactCutPoint);
+            if (bladeMaterials[i] != null) bladeMaterials[i].SetColor("_EmissionColor", emission);
         }
     }
 
