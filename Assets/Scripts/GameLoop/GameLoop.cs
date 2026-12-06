@@ -53,6 +53,7 @@ public class GameLoop : MonoBehaviour
     public int ordersDoneToday = 0;
 
     OrderData currentOrder;
+    public OrderData CurrentOrder { get { return currentOrder; } }   // read by the NextStepGuide
     bool[] usedOrders;
     List<string> todayResults = new List<string>();
     string notebookPage = "";

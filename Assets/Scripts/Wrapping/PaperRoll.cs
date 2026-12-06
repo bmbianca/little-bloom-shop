@@ -1,7 +1,6 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
-using UnityEngine.XR.Interaction.Toolkit.Inputs.Haptics;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
@@ -125,9 +124,8 @@ public class PaperRoll : MonoBehaviour
             manager.SelectEnter(tearingHand, (IXRSelectInteractable)grab);
         }
 
-        // small vibration for the tear
-        HapticImpulsePlayer haptics = tearingHand.transform.GetComponentInParent<HapticImpulsePlayer>();
-        if (haptics != null) haptics.SendHapticImpulse(0.4f, 0.08f);
+        // tear sound + small vibration in that hand
+        Feedback.Play("paper_tear", pullOrigin.position, tearingHand.transform);
     }
 
     // ---------- the paper rolls back ----------

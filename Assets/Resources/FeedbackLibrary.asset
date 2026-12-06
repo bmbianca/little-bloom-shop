@@ -49,3 +49,60 @@ MonoBehaviour:
     vfxPrefab: {fileID: 0}
     hapticAmplitude: 0
     hapticDuration: 0
+  - id: paper_tear
+    clips:
+    - {fileID: 8300000, guid: 8a0639b563a42f34cbae9d59157da98b, type: 3}
+    volume: 0.5
+    pitchVariation: 0.07
+    startTime: 0
+    vfxPrefab: {fileID: 0}
+    hapticAmplitude: 0.4
+    hapticDuration: 0.08
+  - id: paper_place
+    clips:
+    - {fileID: 8300000, guid: f95ee4706f5a8894abaaa800086bc3ff, type: 3}
+    volume: 0.9
+    pitchVariation: 0.07
+    startTime: 0
+    vfxPrefab: {fileID: 42717468269149828, guid: e62aace1d59323542a24039cbb189ef6, type: 3}
+    hapticAmplitude: 0
+    hapticDuration: 0.05
+  - id: flap_fold
+    clips:
+    - {fileID: 8300000, guid: 229572221b39f1a4a9cfacc3626b9c9d, type: 3}
+    - {fileID: 8300000, guid: 8b8743b9a696a814280e8f986d563338, type: 3}
+    - {fileID: 8300000, guid: e0c6104762f300441a80cd60d1f64840, type: 3}
+    volume: 0.85
+    pitchVariation: 0.07
+    startTime: 0
+    vfxPrefab: {fileID: 0}
+    hapticAmplitude: 0.3
+    hapticDuration: 0.06
+  - id: cone_done
+    clips:
+    - {fileID: 8300000, guid: b3ffd7e3e82a83a4ca20306d83f72861, type: 3}
+    volume: 0.9
+    pitchVariation: 0.07
+    startTime: 0
+    vfxPrefab: {fileID: 42717468269149828, guid: e62aace1d59323542a24039cbb189ef6, type: 3}
+    hapticAmplitude: 0
+    hapticDuration: 0.05
+  - id: ribbon_take
+    clips:
+    - {fileID: 8300000, guid: 65cd1b8d4b9cafa4493a2b67de9f5c43, type: 3}
+    - {fileID: 8300000, guid: 8bd828fcd42c4f944a9278302909ab19, type: 3}
+    volume: 0.35
+    pitchVariation: 0.07
+    startTime: 0
+    vfxPrefab: {fileID: 0}
+    hapticAmplitude: 0.2
+    hapticDuration: 0.04
+  - id: ribbon_tied
+    clips:
+    - {fileID: 8300000, guid: 8bfcca3315dee4841bd68d4c274c2ea8, type: 3}
+    volume: 0.3
+    pitchVariation: 0.02
+    startTime: 0
+    vfxPrefab: {fileID: 7415168321283975604, guid: f698b0cd172cc9d468f29b2de3740cf9, type: 3}
+    hapticAmplitude: 0.35
+    hapticDuration: 0.08

@@ -54,6 +54,9 @@ public class WrapDispenser : MonoBehaviour
         WrapItem wrapItem = item.GetComponent<WrapItem>();
         if (wrapItem != null) wrapItem.colorName = colorName;
 
+        // sound + small vibration when the piece comes off the spool
+        Feedback.Play(wrapItem != null && wrapItem.isRibbon ? "ribbon_take" : "paper_tear", transform.position, hand.transform);
+
         Renderer itemRenderer = item.GetComponentInChildren<Renderer>();
         if (itemRenderer != null && itemMaterial != null) itemRenderer.sharedMaterial = itemMaterial;
 

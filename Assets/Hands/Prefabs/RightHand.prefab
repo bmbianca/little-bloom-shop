@@ -56,6 +56,7 @@ MonoBehaviour:
       m_Interactions: 
       m_SingletonActionBindings: []
       m_Flags: 0
+      m_Priority: 0
     m_Reference: {fileID: -1758520528963094988, guid: c348712bda248c246b8c49b3db54643f, type: 3}
   triggerAction:
     m_UseReference: 1
@@ -68,8 +69,9 @@ MonoBehaviour:
       m_Interactions: 
       m_SingletonActionBindings: []
       m_Flags: 0
+      m_Priority: 0
     m_Reference: {fileID: 7904272356298805229, guid: c348712bda248c246b8c49b3db54643f, type: 3}
-  animator: {fileID: 7416504918024560099}
+  animator: {fileID: 3462312883675154328}
   smoothing: 15
   holdGripWhileSelecting: 1
   selectionInteractor: {fileID: 0}
@@ -141,19 +143,19 @@ PrefabInstance:
     - target: {fileID: 6128140153830238031, guid: 1a14b9738783fdc4a89cebbb7951819f, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: d9b21e99f24b4ff459149853af085abb, type: 2}
+      objectReference: {fileID: 2100000, guid: 8d8b2c56d9bae584a823ab4a2edc828c, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1a14b9738783fdc4a89cebbb7951819f, type: 3}
+--- !u!95 &3462312883675154328 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 1a14b9738783fdc4a89cebbb7951819f, type: 3}
+  m_PrefabInstance: {fileID: 7018313084288104969}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &7416504918024560098 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1a14b9738783fdc4a89cebbb7951819f, type: 3}
-  m_PrefabInstance: {fileID: 7018313084288104969}
-  m_PrefabAsset: {fileID: 0}
---- !u!95 &7416504918024560099 stripped
-Animator:
-  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 1a14b9738783fdc4a89cebbb7951819f, type: 3}
   m_PrefabInstance: {fileID: 7018313084288104969}
   m_PrefabAsset: {fileID: 0}

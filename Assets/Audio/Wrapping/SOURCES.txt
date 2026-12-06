@@ -1,0 +1,7 @@
+Wrapping sounds - all CC0 (public domain) from freesound.org, cut and leveled for the game.
+sfx_wrap_paper_tear   <- "tearing paper4" by keweldog        https://freesound.org/s/181773/
+sfx_wrap_paper_place  <- "PageRustle" by Tomoyo Ichijouji    https://freesound.org/s/211246/
+sfx_wrap_flap_1..3    <- "Wrapping Paper Rustle" by GrayJoy  https://freesound.org/s/344433/
+sfx_wrap_cone         <- "Wrapping Paper Rustle" by GrayJoy  https://freesound.org/s/344433/
+sfx_wrap_ribbon_1..2  <- "Wrapping cloth" by ChuckleNutsDev  https://freesound.org/s/718668/
+sfx_wrap_ribbon_tied  <- "Crystal Twinkle" by LaurenPonder   https://freesound.org/s/639429/
