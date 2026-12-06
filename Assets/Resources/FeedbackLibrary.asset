@@ -106,3 +106,39 @@ MonoBehaviour:
     vfxPrefab: {fileID: 7415168321283975604, guid: f698b0cd172cc9d468f29b2de3740cf9, type: 3}
     hapticAmplitude: 0.35
     hapticDuration: 0.08
+  - id: cut_stem
+    clips:
+    - {fileID: 8300000, guid: 5d947b67f3e91b6478524eb54a60b675, type: 3}
+    volume: 0.656
+    pitchVariation: 0.02
+    startTime: 0
+    vfxPrefab: {fileID: 0}
+    hapticAmplitude: 0.35
+    hapticDuration: 0.05
+  - id: cut_leaf
+    clips:
+    - {fileID: 8300000, guid: bce6f66d9c34874428dc3aa9d03efb9c, type: 3}
+    volume: 0.616
+    pitchVariation: 0.02
+    startTime: 0
+    vfxPrefab: {fileID: 0}
+    hapticAmplitude: 0.2
+    hapticDuration: 0.04
+  - id: cut_empty
+    clips:
+    - {fileID: 8300000, guid: 103563eb56aed3d45ae6fc483dddb9fc, type: 3}
+    volume: 0.616
+    pitchVariation: 0.02
+    startTime: 6
+    vfxPrefab: {fileID: 0}
+    hapticAmplitude: 0.1
+    hapticDuration: 0.03
+  - id: trash_throw
+    clips:
+    - {fileID: 8300000, guid: 86afa2a8e7f924b4e8de97ec4afbe674, type: 3}
+    volume: 0.404
+    pitchVariation: 0.04
+    startTime: 13
+    vfxPrefab: {fileID: 0}
+    hapticAmplitude: 0
+    hapticDuration: 0
