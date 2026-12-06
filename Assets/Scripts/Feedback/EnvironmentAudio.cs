@@ -23,11 +23,18 @@ public class EnvironmentAudio : MonoBehaviour
     [Tooltip("Number of orders from the start of the day with birds (2 = orders 1 and 2, while the sun is up).")]
     public int birdsActiveOrders = 2;
 
+    [Header("Evening ambience")]
+    public AudioClip eveningAmbience;
+    [Range(0f, 1f)]
+    public float eveningVolume = 0.16f;
+    public float eveningFadeDuration = 2.5f;
+
     [Header("Scene links (auto-found if empty)")]
     public GameLoop gameLoop;
 
     AudioSource musicSource;
     AudioSource birdsSource;
+    AudioSource eveningSource;
 
     readonly List<int> playlist = new List<int>();
     int lastTrackIndex = -1;
@@ -37,18 +44,21 @@ public class EnvironmentAudio : MonoBehaviour
     {
         if (gameLoop == null) gameLoop = FindFirstObjectByType<GameLoop>();
 
-        musicSource = gameObject.AddComponent<AudioSource>();
-        musicSource.playOnAwake = false;
-        musicSource.loop = false;
-        musicSource.spatialBlend = 0f;
-        musicSource.volume = musicVolume;
-
-        birdsSource = gameObject.AddComponent<AudioSource>();
+        musicSource = CreateAudioSource(false, musicVolume);
+        birdsSource = CreateAudioSource(true, 0f);
         birdsSource.clip = birdsAmbience;
-        birdsSource.playOnAwake = false;
-        birdsSource.loop = true;
-        birdsSource.spatialBlend = 0f;
-        birdsSource.volume = 0f;
+        eveningSource = CreateAudioSource(true, 0f);
+        eveningSource.clip = eveningAmbience;
+    }
+
+    AudioSource CreateAudioSource(bool loop, float initialVolume)
+    {
+        AudioSource src = gameObject.AddComponent<AudioSource>();
+        src.playOnAwake = false;
+        src.loop = loop;
+        src.spatialBlend = 0f;
+        src.volume = initialVolume;
+        return src;
     }
 
     void Start()
@@ -61,7 +71,8 @@ public class EnvironmentAudio : MonoBehaviour
 
     void Update()
     {
-        UpdateBirdsAmbience();
+        UpdateAmbience(birdsSource, birdsAmbience, ShouldPlayBirds(), birdsVolume, birdsFadeDuration);
+        UpdateAmbience(eveningSource, eveningAmbience, ShouldPlayEvening(), eveningVolume, eveningFadeDuration);
 
         if (!isFadingOutMusic && musicSource != null && musicSource.isPlaying)
         {
@@ -69,24 +80,22 @@ public class EnvironmentAudio : MonoBehaviour
         }
     }
 
-    void UpdateBirdsAmbience()
+    void UpdateAmbience(AudioSource source, AudioClip clip, bool shouldPlay, float maxVolume, float fadeDuration)
     {
-        if (birdsAmbience == null || birdsSource == null) return;
+        if (clip == null || source == null) return;
 
-        bool shouldPlay = ShouldPlayBirds();
-        float target = shouldPlay ? birdsVolume : 0f;
-
-        if (shouldPlay && !birdsSource.isPlaying)
+        float target = shouldPlay ? maxVolume : 0f;
+        if (shouldPlay && !source.isPlaying)
         {
-            birdsSource.Play();
+            source.Play();
         }
 
-        float maxDelta = (Mathf.Max(0.05f, birdsVolume) / Mathf.Max(0.1f, birdsFadeDuration)) * Time.deltaTime;
-        birdsSource.volume = Mathf.MoveTowards(birdsSource.volume, target, maxDelta);
+        float maxDelta = (Mathf.Max(0.05f, maxVolume) / Mathf.Max(0.1f, fadeDuration)) * Time.deltaTime;
+        source.volume = Mathf.MoveTowards(source.volume, target, maxDelta);
 
-        if (!shouldPlay && birdsSource.isPlaying && birdsSource.volume <= 0.001f)
+        if (!shouldPlay && source.isPlaying && source.volume <= 0.001f)
         {
-            birdsSource.Stop();
+            source.Stop();
         }
     }
 
@@ -95,6 +104,13 @@ public class EnvironmentAudio : MonoBehaviour
         if (gameLoop == null) return false;
         if (gameLoop.state == GameLoop.State.Closed || gameLoop.state == GameLoop.State.DayOver) return false;
         return gameLoop.ordersDoneToday < birdsActiveOrders;
+    }
+
+    bool ShouldPlayEvening()
+    {
+        if (gameLoop == null) return false;
+        if (gameLoop.state == GameLoop.State.Closed) return false;
+        return gameLoop.ordersDoneToday >= birdsActiveOrders;
     }
 
     bool HasValidMusicTracks()

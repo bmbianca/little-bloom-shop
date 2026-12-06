@@ -8,6 +8,11 @@ public class ShopSign : MonoBehaviour
     public bool showsOpenInScene = true;   // which side faces the player as the sign is placed in the scene
     public float flipDuration = 0.4f;
 
+    [Header("Sound (optional)")]
+    public AudioClip flipSound;
+    [Range(0f, 1f)]
+    public float flipVolume = 0.8f;
+
     [Header("State (read only)")]
     public bool isOpen;
 
@@ -26,8 +31,15 @@ public class ShopSign : MonoBehaviour
         if (open != showsOpenInScene) target = sceneRotation * Quaternion.Euler(0f, 180f, 0f);
 
         StopAllCoroutines();
-        if (instant) transform.localRotation = target;
-        else StartCoroutine(Flip(target));
+        if (instant)
+        {
+            transform.localRotation = target;
+        }
+        else
+        {
+            if (flipSound != null) AudioSource.PlayClipAtPoint(flipSound, transform.position, flipVolume);
+            StartCoroutine(Flip(target));
+        }
     }
 
     IEnumerator Flip(Quaternion target)

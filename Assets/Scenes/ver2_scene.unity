@@ -7583,7 +7583,7 @@ MonoBehaviour:
   flowerStock: {fileID: 301943761}
   encyclopedia: {fileID: 301943760}
   trashBin: {fileID: 2083629147}
-  newOrderSound: {fileID: 0}
+  newOrderSound: {fileID: 8300000, guid: fb7cc58203580f249bec4a83c7709ff6, type: 3}
   goodResultSound: {fileID: 0}
   badResultSound: {fileID: 0}
   unlockSound: {fileID: 0}
@@ -39355,6 +39355,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShopSign
   showsOpenInScene: 1
   flipDuration: 0.4
+  flipSound: {fileID: 8300000, guid: 29d9d94105026a14b93b495a4431c378, type: 3}
+  flipVolume: 0.8
   isOpen: 0
 --- !u!114 &1307497311
 MonoBehaviour:
@@ -39765,6 +39767,9 @@ MonoBehaviour:
   birdsVolume: 0.14
   birdsFadeDuration: 2.5
   birdsActiveOrders: 2
+  eveningAmbience: {fileID: 8300000, guid: f0543dc8861e4244bae9d6ae10b981da, type: 3}
+  eveningVolume: 0.16
+  eveningFadeDuration: 2.5
   gameLoop: {fileID: 301943764}
 --- !u!4 &1383561315
 Transform:
