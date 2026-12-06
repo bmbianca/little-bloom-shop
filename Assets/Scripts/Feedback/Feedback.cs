@@ -54,23 +54,38 @@ public static class Feedback
 
     public static void Play(string id, Vector3 position, Transform interactor)
     {
-        if (string.IsNullOrWhiteSpace(id)) return;
+        if (!TryGetEntry(id, out FeedbackLibrary.Entry entry)) return;
+
+        PlaySound(entry, position);
+        PlayVfx(entry, position);
+        PlayHaptics(entry, position, interactor);
+    }
+
+    public static void PlayVfx(string id, Vector3 position)
+    {
+        if (!TryGetEntry(id, out FeedbackLibrary.Entry entry)) return;
+
+        PlayVfx(entry, position);
+    }
+
+    static bool TryGetEntry(string id, out FeedbackLibrary.Entry entry)
+    {
+        entry = null;
+        if (string.IsNullOrWhiteSpace(id)) return false;
 
         FeedbackLibrary lib = GetLibrary();
-        if (lib == null) return;
+        if (lib == null) return false;
 
-        if (!lib.TryGet(id, out FeedbackLibrary.Entry entry))
+        if (!lib.TryGet(id, out entry))
         {
             if (missingIds.Add(id))
             {
                 Debug.LogWarning("[Feedback] No entry found for id \"" + id + "\" in FeedbackLibrary.");
             }
-            return;
+            return false;
         }
 
-        PlaySound(entry, position);
-        PlayVfx(entry, position);
-        PlayHaptics(entry, position, interactor);
+        return true;
     }
 
     static FeedbackLibrary GetLibrary()

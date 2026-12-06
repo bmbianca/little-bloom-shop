@@ -28,7 +28,7 @@ MonoBehaviour:
     volume: 1
     pitchVariation: 0.02
     startTime: 0
-    vfxPrefab: {fileID: 0}
+    vfxPrefab: {fileID: 6971408555833935730, guid: 3328fe1124911034a82e8f74b5a736b3, type: 3}
     hapticAmplitude: 0.15
     hapticDuration: 0.04
   - id: flower_place
@@ -37,7 +37,7 @@ MonoBehaviour:
     volume: 1
     pitchVariation: 0.02
     startTime: 0
-    vfxPrefab: {fileID: 0}
+    vfxPrefab: {fileID: 7415168321283975604, guid: f698b0cd172cc9d468f29b2de3740cf9, type: 3}
     hapticAmplitude: 0
     hapticDuration: 0
   - id: vase_restock
@@ -46,7 +46,7 @@ MonoBehaviour:
     volume: 1
     pitchVariation: 0
     startTime: 0
-    vfxPrefab: {fileID: 0}
+    vfxPrefab: {fileID: 7415168321283975604, guid: f698b0cd172cc9d468f29b2de3740cf9, type: 3}
     hapticAmplitude: 0
     hapticDuration: 0
   - id: paper_tear
