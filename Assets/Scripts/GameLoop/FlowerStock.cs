@@ -49,6 +49,9 @@ public class FlowerStock : MonoBehaviour
 
     public void Restock()
     {
+        bool restockedAny = false;
+        Vector3 restockPos = Vector3.zero;
+
         for (int i = 0; i < slots.Count; i++)
         {
             Slot slot = slots[i];
@@ -65,6 +68,16 @@ public class FlowerStock : MonoBehaviour
             if (flower.GetComponent<GrowIn>() == null) flower.AddComponent<GrowIn>();
 
             slot.current = flower;
+            if (!restockedAny)
+            {
+                restockedAny = true;
+                restockPos = flower.transform.position;
+            }
+        }
+
+        if (restockedAny)
+        {
+            Feedback.Play("vase_restock", restockPos);
         }
     }
 

@@ -42,6 +42,7 @@ public class Bouquet : MonoBehaviour
         flower.transform.SetParent(transform, false);
         flowers.Add(flower);
         LayOnPaper(flower, flowers.Count - 1);
+        Feedback.Play("flower_place", transform.position);
         return true;
     }
 
