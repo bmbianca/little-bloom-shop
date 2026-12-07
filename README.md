@@ -26,7 +26,7 @@
 - A cozier shop and a playtest in the lab
 
 **Demo Video**
-(link)
+https://drive.google.com/file/d/147H9DNydugxlMmY-uk51Vtzzg5zVm41b/view?usp=sharing
 
 ## WEEK 9 - New Flower Models
 
