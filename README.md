@@ -1,14 +1,40 @@
 # °❀⋆.ೃ࿔*:･ little-bloom-shop °❀⋆.ೃ࿔*:･
+## WEEK 10 - Sounds, effects, guide mode and new flowers
+
+**Guide mode**
+- The next object to use gets a pulsing golden outline (sign → notebook → paper → vases → flaps → ribbon → bell)
+- Cut scraps and the trash bin glow so you know what to throw away
+- Can be turned on/off from a button in the shop
+
+**Sounds and effects**
+- Every interaction has a sound, a small particle effect and a controller vibration: picking and placing flowers, refilling vases, cutting, wrapping, tying the ribbon, throwing in the trash, ringing the bell
+- Scissor blades glow when a stem is between them
+- Background music, day and evening ambience, door bell and sign flip
+
+**New content**
+- Daffodil and carnation (pink, red, white, yellow) modeled in Blender
+- New wrapping wall: wooden panel, pipe rack for paper rolls, ribbon spool rack, shelf and lamps (same mechanics)
+- Animated VR hands
+
+**Fixes**
+- Anything can be thrown in the trash bin, except the scissors
+
+**Next steps**
+- Daisy, sunflower and tulip models
+- Notebook and encyclopedia as real 3D books 
+- Wall panel with achievements that unlock flowers
+- A cozier shop and a playtest in the lab
+
+**Demo Video**
+(link)
 
 ## WEEK 9 - New Flower Models
 
 **Flowers**
 - Lavender modeled in Blender
 - White calla lily modeled in Blender, with a painted petal gradient texture and two-sided petals
-
-**Fixes after testing**
-- Calla lily can now be grabbed smoothly from anywhere on the flower and cut along the stem
-
+- Lilies (pink, white, orange), white rose and filler plants (baby's breath, eucalyptus, fern)
+  
 **Demo Video**
 Showcases the new flower models in an order and the overall working game loop
 https://drive.google.com/file/d/19MSGSAMamI1q5lm3VYWrx2Ykv6gBh5dF/view?usp=sharing
@@ -18,7 +44,6 @@ https://drive.google.com/file/d/19MSGSAMamI1q5lm3VYWrx2Ykv6gBh5dF/view?usp=shari
 <img width="300" height="250" alt="image" src="https://github.com/user-attachments/assets/154e98b7-973d-42f8-a986-0bd87d20debd" />
 <img width="300" height="250" alt="image" src="https://github.com/user-attachments/assets/48be77d6-7fc9-4ef3-9179-12e1d14b8978" />
 <img width="300" height="250" alt="image" src="https://github.com/user-attachments/assets/3a7039ba-ddd3-428a-8e86-2797eeba0a78" />
-
 
 
 ## WEEK 8 - Progress update - full game loop
