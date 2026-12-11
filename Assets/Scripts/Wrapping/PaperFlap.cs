@@ -10,12 +10,19 @@ using UnityEngine.XR.Interaction.Toolkit.Interactors;
 // otherwise it falls back.
 // It stops where it meets the other flap (a triangle),
 // or earlier if it would touch a flower in the bouquet.
+// With a WrapPaper set, the flap does not rotate: it bends that side of the paper
+// and this object (the handle) follows the paper edge.
 [RequireComponent(typeof(XRSimpleInteractable))]
 public class PaperFlap : MonoBehaviour
 {
     public WrappingStation station;
     public Vector3 openDirection = Vector3.back;   // toward the free edge of the flap when it lies flat
     public GameObject tab;                         // marker that shows the flap can be folded
+
+    [Header("Bending paper (optional)")]
+    public WrapPaper paper;                        // if set, this side of the paper bends instead
+    public int paperSide;                          // 0 = left, 1 = right
+    public PaperFlap waitFor;                      // this flap can fold only after that one
 
     public float foldedAngle = 130f;   // angle where it meets the other flap (triangle)
     public float snapAngle = 100f;     // above this angle it stays folded on release
@@ -79,7 +86,8 @@ public class PaperFlap : MonoBehaviour
         hand = args.interactorObject;
         handAtGrab = hand.transform.position;
         angleAtGrab = angle;
-        maxAngle = StopAngle();
+        maxAngle = paper != null ? foldedAngle : StopAngle();
+        if (station != null) station.OnFlapGrabbed(this);
     }
 
     // How far the flap can fold: up to the triangle, or until it almost touches a flower.
@@ -174,6 +182,12 @@ public class PaperFlap : MonoBehaviour
 
     void ApplyAngle()
     {
+        if (paper != null)
+        {
+            paper.SetSide(paperSide, angle / foldedAngle);
+            transform.position = paper.EdgePoint(paperSide);
+            return;
+        }
         transform.rotation = Quaternion.AngleAxis(angle, axis) * openRotation;
     }
 }

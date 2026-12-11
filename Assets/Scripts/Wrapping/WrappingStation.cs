@@ -8,7 +8,8 @@ using UnityEngine.XR.Interaction.Toolkit.Interactors;
 // Wrapping station on the assembling counter.
 // 1. Pull a sheet from a roll and put it on the marked spot.
 // 2. Put the flowers on the paper (BouquetZone).
-// 3. Fold the 2 flaps over the flowers (left, right).
+// 3. Fold the 2 flaps over the flowers (left, right). With the bending paper (WrapPaper)
+//    the sheet itself curls over the flowers, then is squeezed at the neck.
 // 4. Bring a ribbon to the bouquet base -> a bow appears.
 // 5. The bouquet is done and can be picked up.
 // While you hold paper, a flower or a ribbon, a white outline shows where it goes.
@@ -25,6 +26,8 @@ public class WrappingStation : MonoBehaviour
     public GameObject laidPaper;               // paper laid on the table: middle + 2 flaps
     public Renderer[] laidPaperPieces;         // paper pieces, to apply the color
     public PaperFlap[] flaps;                  // the folding flaps
+    public WrapPaper wrapPaper;                // optional: paper that bends over the flowers (replaces the cone)
+    public BouquetArranger arranger;           // optional: arranges the flowers in the paper (else the bouquet does it)
 
     [Header("Cone and ribbon (from the bouquet)")]
     public Renderer wrapCone;
@@ -95,14 +98,24 @@ public class WrappingStation : MonoBehaviour
         if (ribbonSocket != null) ribbonSocket.selectEntered.RemoveListener(OnRibbonPlaced);
     }
 
+    int spreadCount;   // flowers already spread on the paper
+
     void Update()
     {
         // flaps can fold only when the paper is down and has flowers on it
         bool ready = laidPaper.activeSelf && bouquet.flowers.Count > 0 && !bouquet.isWrapped;
         for (int i = 0; i < flaps.Length; i++)
         {
-            flaps[i].canFold = ready;
+            flaps[i].canFold = ready && (flaps[i].waitFor == null || flaps[i].waitFor.isFolded);
         }
+
+        // new flowers on the flat paper get their own spot
+        if (arranger != null && !bouquet.isWrapped)
+        {
+            for (int i = spreadCount; i < bouquet.flowers.Count; i++)
+                arranger.SpreadOnPaper(bouquet, bouquet.flowers[i], i);
+        }
+        spreadCount = bouquet.flowers.Count;
 
         // an outline shows only while holding the item that goes there
         CheckHands();
@@ -171,11 +184,19 @@ public class WrappingStation : MonoBehaviour
                 laidPaperPieces[i].sharedMaterial = paperMaterial;
             }
         }
+        if (wrapPaper != null) wrapPaper.SetMaterial(paperMaterial);
         laidPaper.SetActive(true);
         Feedback.Play("paper_place", laidPaper.transform.position);
     }
 
     // ---------- 2. flaps folded ----------
+    // With the bending paper, the flowers go into the cone shape as soon as a side is grabbed,
+    // so the paper wraps around them.
+    public void OnFlapGrabbed(PaperFlap flap)
+    {
+        if (wrapPaper != null && foldedFlaps == 0) ArrangeFlowers();
+    }
+
     // Called by each PaperFlap when it stays folded.
     public void OnFlapFolded()
     {
@@ -186,20 +207,38 @@ public class WrappingStation : MonoBehaviour
         }
     }
 
+    void ArrangeFlowers()
+    {
+        if (arranger != null) arranger.Arrange(bouquet);
+        else bouquet.ArrangeInCone();
+    }
+
     IEnumerator FinishWrapping()
     {
         yield return new WaitForSeconds(0.3f);
 
-        // the folded paper becomes the cone around the bouquet
-        laidPaper.SetActive(false);
+        if (wrapPaper != null)
+        {
+            // the paper is squeezed at the neck and from now on moves with the bouquet.
+            // The cone stays invisible, only its collider is used (grab, delivery).
+            Feedback.Play("flap_fold", wrapPaper.transform.position);
+            yield return wrapPaper.Gather();
+            wrapPaper.transform.SetParent(bouquet.transform, true);
+            laidPaper.SetActive(false);
+        }
+        else
+        {
+            // the folded paper becomes the cone around the bouquet
+            laidPaper.SetActive(false);
 
-        // the flowers that lay flat on the paper go into the cone
-        bouquet.ArrangeInCone();
+            // the flowers that lay flat on the paper go into the cone
+            ArrangeFlowers();
 
-        if (paperMaterial != null) wrapCone.sharedMaterial = paperMaterial;
-        wrapCone.enabled = true;
+            if (paperMaterial != null) wrapCone.sharedMaterial = paperMaterial;
+            wrapCone.enabled = true;
+            if (wrapConeGrow != null) wrapConeGrow.Play();
+        }
         if (wrapConeCollider != null) wrapConeCollider.enabled = true;
-        if (wrapConeGrow != null) wrapConeGrow.Play();
         if (puffEffect != null) puffEffect.Play();
         Feedback.Play("cone_done", wrapCone.bounds.center);
 
@@ -263,6 +302,7 @@ public class WrappingStation : MonoBehaviour
         paperPlaced = false;
         foldedFlaps = 0;
         paperSocket.socketActive = true;
+        if (wrapPaper != null) wrapPaper.ResetPaper();   // first, so the flap handles go back to the flat edges
         for (int i = 0; i < flaps.Length; i++)
         {
             flaps[i].ResetFlap();
@@ -287,8 +327,9 @@ public class WrappingStation : MonoBehaviour
         Renderer pieceRenderer = piece.GetComponentInChildren<Renderer>();
         if (pieceRenderer != null)
         {
-            Renderer bowRenderer = ribbonBow.GetComponent<Renderer>();
-            if (bowRenderer != null) bowRenderer.sharedMaterial = pieceRenderer.sharedMaterial;
+            // the whole bow takes the ribbon color (band, loops and tails)
+            Renderer[] bowParts = ribbonBow.GetComponentsInChildren<Renderer>(true);
+            for (int i = 0; i < bowParts.Length; i++) bowParts[i].sharedMaterial = pieceRenderer.sharedMaterial;
         }
 
         StartCoroutine(TieRibbon(piece));
