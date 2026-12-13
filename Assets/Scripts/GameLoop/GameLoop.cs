@@ -6,7 +6,8 @@ using UnityEngine;
 // The game loop of Little Bloom Shop.
 //
 // DAY:   sign -> OPEN, a few orders, sunset, sign -> CLOSED, night, next day
-// ORDER: bell rings, order appears in the notebook, touch the notebook to take it,
+// ORDER: bell rings, order appears in the notebook, touch the notebook to take it
+//        (with the notepad: turn the page, then stamp the order TAKEN),
 //        make the bouquet, put it on the main desk, press the desk bell,
 //        the bouquet is scored, the board and the sun update, the next order comes.
 //
@@ -40,6 +41,8 @@ public class GameLoop : MonoBehaviour
     public FlowerStock flowerStock;
     public EncyclopediaPage encyclopedia;
     public TrashBin trashBin;
+    [Tooltip("Optional: the notepad with the spiral (pages to turn, TAKEN stamp). Empty = the plain notebook text")]
+    public Notepad notepad;
 
     [Header("Sounds (optional)")]
     public AudioClip newOrderSound;
@@ -57,13 +60,20 @@ public class GameLoop : MonoBehaviour
     bool[] usedOrders;
     List<string> todayResults = new List<string>();
     string notebookPage = "";
+    bool waitingForPageTurn;
+
+    // true while the notepad page with the last order has to be turned
+    public bool WaitingForPageTurn { get { return waitingForPageTurn; } }
+
+    // the text of the page in front, without the small notes
+    public string NotebookPage { get { return notebookPage; } }
 
     void Start()
     {
         usedOrders = new bool[orders.Count];
         state = State.Closed;
 
-        if (notebookText != null)
+        if (notebookText != null && notepad == null)
         {
             notebookText.enableAutoSizing = false;
             notebookText.fontSize = notebookFontSize;
@@ -71,7 +81,7 @@ public class GameLoop : MonoBehaviour
 
         if (sign != null) sign.SetOpen(false, true);
         if (dayCycle != null) dayCycle.SetNight(true);
-        ShowPage("<b>Little Bloom Shop</b>\n\nFlip the sign on the door to <b>OPEN</b> to start day 1.");
+        ShowPage(Title("Little Bloom Shop") + "\n\nFlip the sign on the door to <b>OPEN</b> to start day 1.");
     }
 
     // ================= called by the TouchButtons =================
@@ -94,11 +104,34 @@ public class GameLoop : MonoBehaviour
 
     public void OnNotebookPressed()
     {
+        if (waitingForPageTurn && notepad != null)
+        {
+            notepad.TurnPage();
+            return;
+        }
+
         if (state == State.OrderWaiting)
         {
-            state = State.Working;
-            ShowPage(OrderPage(true));
+            // with the stamp on the desk, the order is taken by stamping it
+            if (notepad != null && notepad.HasStamp)
+            {
+                ShowHint("Pick up the stamp and stamp the order TAKEN.");
+                return;
+            }
+            TakeOrder();
         }
+    }
+
+    // called by the notepad when the order on the page was stamped TAKEN
+    public void OnOrderStamped()
+    {
+        if (state == State.OrderWaiting) TakeOrder();
+    }
+
+    void TakeOrder()
+    {
+        state = State.Working;
+        ShowPage(OrderPage(true));
     }
 
     public void OnBellPressed()
@@ -152,7 +185,7 @@ public class GameLoop : MonoBehaviour
         if (flowerStock != null) flowerStock.Restock();
 
         state = State.WaitingForOrder;
-        ShowPage("<b>Day " + day + "</b>\n\nThe shop is open!\nWaiting for the first customer...");
+        ShowPage(Title("Day " + day) + "\n\nThe shop is open!\nWaiting for the first customer...");
         StartCoroutine(NextOrderAfter(delayBeforeOrder));
     }
 
@@ -160,7 +193,7 @@ public class GameLoop : MonoBehaviour
     {
         state = State.DayOver;
 
-        string page = "<b>Day " + day + " is over!</b>\n\n";
+        string page = Title("Day " + day + " is over!") + "\n\n";
         for (int i = 0; i < todayResults.Count; i++)
         {
             page += todayResults[i] + "\n";
@@ -187,7 +220,7 @@ public class GameLoop : MonoBehaviour
             flowerStock.Restock();
         }
 
-        ShowPage("<b>Good night!</b>\n\nFlip the sign to <b>OPEN</b> to start day " + (day + 1) + ".");
+        ShowPage(Title("Good night!") + "\n\nFlip the sign to <b>OPEN</b> to start day " + (day + 1) + ".");
     }
 
     void RemoveLoosePaperAndRibbons()
@@ -218,8 +251,22 @@ public class GameLoop : MonoBehaviour
             AudioSource.PlayClipAtPoint(newOrderSound, where);
         }
 
+        // the notepad page with the last order is turned before the new order is written
+        yield return WaitForCleanPage("A new customer! Turn the page.");
+
         state = State.OrderWaiting;
         ShowPage(OrderPage(false));
+        if (notepad != null) notepad.MarkOrderOnPage();
+    }
+
+    IEnumerator WaitForCleanPage(string note)
+    {
+        if (notepad == null || !notepad.PageHasOrder) yield break;
+
+        waitingForPageTurn = true;
+        AddNote(note);
+        while (notepad != null && notepad.PageHasOrder) yield return null;
+        waitingForPageTurn = false;
     }
 
     // The next order not used yet whose flowers are already unlocked.
@@ -246,19 +293,33 @@ public class GameLoop : MonoBehaviour
 
     string OrderPage(bool taken)
     {
-        string page = "Order " + (ordersDoneToday + 1) + " of " + ordersPerDay + "\n\n";
-        page += "<b>" + currentOrder.clientName + "</b>\n";
-        page += "<i>\"" + currentOrder.request + "\"</i>\n\n";
+        string page = OrderTop();
 
         if (taken)
         {
-            page += "<color=#B03060><b>[ TAKEN ]</b></color>\n";
-            page += "Bring the finished bouquet to this desk and ring the bell.";
+            // with the stamp, the TAKEN mark is on the paper
+            if (notepad == null || !notepad.HasStamp) page += "<color=#B03060><b>[ TAKEN ]</b></color>\n";
+            page += Small("Bring the finished bouquet to this desk and ring the bell.");
+        }
+        else if (notepad != null && notepad.HasStamp)
+        {
+            page += Small("Stamp this order TAKEN to start.");
         }
         else
         {
             page += "Touch the notebook to take this order.";
         }
+        return page;
+    }
+
+    // order number, client and request
+    string OrderTop()
+    {
+        string page = Small("Order " + (ordersDoneToday + 1) + " of " + ordersPerDay) + "\n";
+        if (notepad == null) page += "\n";
+        else page += "<size=55%> </size>\n";   // room for the tall letters of the client's name
+        page += Title(currentOrder.clientName) + "\n";
+        page += Quote(currentOrder.request) + "\n\n";
         return page;
     }
 
@@ -271,15 +332,29 @@ public class GameLoop : MonoBehaviour
         string unlocked = "";
         if (scoreBoard != null) unlocked = scoreBoard.AddResult(stars);
 
-        ordersDoneToday++;
-        todayResults.Add(currentOrder.clientName + "  " + BouquetEvaluator.StarText(stars));
+        string reply = stars >= 2 ? currentOrder.happyReply : currentOrder.sadReply;
+        string page;
+        if (notepad == null)
+        {
+            todayResults.Add(currentOrder.clientName + "  " + BouquetEvaluator.StarText(stars));
 
-        // the result stamp in the notebook
-        string page = "<b>" + currentOrder.clientName + "</b>  " + BouquetEvaluator.StarText(stars) + "\n\n";
-        if (stars >= 2) page += "<i>\"" + currentOrder.happyReply + "\"</i>\n\n";
-        else page += "<i>\"" + currentOrder.sadReply + "\"</i>\n\n";
-        page += matches + " of " + total + " flowers matched the request.";
-        if (unlocked != "") page += "\n\n<color=#2E7D32><b>New flower unlocked: " + unlocked + "!</b></color>";
+            // the result stamp in the notebook
+            page = "<b>" + currentOrder.clientName + "</b>  " + BouquetEvaluator.StarText(stars) + "\n\n";
+            page += "<i>\"" + reply + "\"</i>\n\n";
+            page += matches + " of " + total + " flowers matched the request.";
+            if (unlocked != "") page += "\n\n<color=#2E7D32><b>New flower unlocked: " + unlocked + "!</b></color>";
+        }
+        else
+        {
+            todayResults.Add(currentOrder.clientName + "  " + Stars(stars));
+
+            // the result is written under the order, so the page keeps the whole order
+            page = OrderTop();
+            page += Stars(stars) + "  " + Quote(reply) + "\n";
+            page += Small(matches + " of " + total + " flowers matched the request.");
+            if (unlocked != "") page += "\n<color=#2E7D32><b>New flower unlocked: " + unlocked + "!</b></color>";
+        }
+        ordersDoneToday++;
         ShowPage(page);
 
         AudioClip sound = stars >= 2 ? goodResultSound : badResultSound;
@@ -303,6 +378,7 @@ public class GameLoop : MonoBehaviour
     IEnumerator EndDayAfter(float seconds)
     {
         yield return new WaitForSeconds(seconds);
+        yield return WaitForCleanPage("Turn the page to see how the day went.");
         EndDay();
     }
 
@@ -315,19 +391,66 @@ public class GameLoop : MonoBehaviour
 
     // ================= notebook text =================
 
+    // the text on the notepad page in front, or the plain notebook text
+    TextMeshPro PageText
+    {
+        get
+        {
+            if (notepad != null && notepad.CurrentText != null) return notepad.CurrentText;
+            return notebookText;
+        }
+    }
+
     void ShowPage(string page)
     {
         notebookPage = page;
-        if (notebookText != null) notebookText.text = page;
+        TextMeshPro text = PageText;
+        if (text != null) text.text = page;
     }
 
     // A small note in place of the last line of the page (it goes away with the next page).
     // Replacing the line instead of adding one keeps the page the same length.
     void ShowHint(string hint)
     {
-        if (notebookText == null) return;
+        TextMeshPro text = PageText;
+        if (text == null) return;
         int lastLine = notebookPage.LastIndexOf('\n');
         string top = lastLine >= 0 ? notebookPage.Substring(0, lastLine + 1) : "";
-        notebookText.text = top + "<color=#777777><i>" + hint + "</i></color>";
+        text.text = top + "<color=#777777><i>" + hint + "</i></color>";
+    }
+
+    // A small note under the page (the order on the page stays whole).
+    void AddNote(string note)
+    {
+        TextMeshPro text = PageText;
+        if (text == null) return;
+        text.text = notebookPage + "\n<color=#777777><i>" + note + "</i></color>";
+    }
+
+    // ---------- text styles (the notepad has its own fonts, like the encyclopedia) ----------
+
+    string Title(string text)
+    {
+        if (notepad == null) return "<b>" + text + "</b>";
+        return "<font=\"" + Notepad.ScriptFont + "\"><size=165%><color=#3A5C44>" + text + "</color></size></font>";
+    }
+
+    string Quote(string text)
+    {
+        if (notepad == null) return "<i>\"" + text + "\"</i>";
+        return "<font=\"" + Notepad.ItalicFont + "\">\u201C" + text + "\u201D</font>";
+    }
+
+    string Small(string text)
+    {
+        if (notepad == null) return text;
+        return "<size=78%><color=#7A6A58>" + text + "</color></size>";
+    }
+
+    static string Stars(int stars)
+    {
+        string text = "<color=#C9962B>";
+        for (int i = 0; i < 3; i++) text += i < stars ? "\u2605" : "\u2606";
+        return text + "</color>";
     }
 }
