@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 5158980799333666917}
   - component: {fileID: 3468666459388586128}
   - component: {fileID: 6393553877416451882}
+  - component: {fileID: 762936971645088874}
   m_Layer: 0
   m_Name: Paper
   m_TagString: Untagged
@@ -90,6 +91,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &762936971645088874
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 82558636649209655}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a6c1cef7283ae541bf17daf751d44e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoftDrape
+  lengthAxis: 1
+  rows: 14
+  columns: 5
+  curl: 0.06
+  droop: 20
+  spring: 10
+  damping: 0.8
+  anchor: {fileID: 1225174602325623413}
+  softOnlyWhenHeld: 0
+  pinEndWhenHeld: {fileID: 8618142059546811227}
 --- !u!1 &90644883777401143
 GameObject:
   m_ObjectHideFlags: 0
@@ -372,6 +395,7 @@ GameObject:
   - component: {fileID: 6556979345845383844}
   - component: {fileID: 7859892338610084353}
   - component: {fileID: 2123927523631320845}
+  - component: {fileID: 2478706466058617859}
   m_Layer: 0
   m_Name: Paper
   m_TagString: Untagged
@@ -451,6 +475,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &2478706466058617859
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 179410632139141084}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a6c1cef7283ae541bf17daf751d44e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoftDrape
+  lengthAxis: 1
+  rows: 14
+  columns: 5
+  curl: 0.06
+  droop: 20
+  spring: 10
+  damping: 0.8
+  anchor: {fileID: 6038841192885083255}
+  softOnlyWhenHeld: 0
+  pinEndWhenHeld: {fileID: 7544926717685798907}
 --- !u!1 &581810330408249113
 GameObject:
   m_ObjectHideFlags: 0
@@ -757,6 +803,7 @@ GameObject:
   - component: {fileID: 1051590190134481920}
   - component: {fileID: 8285725643191159165}
   - component: {fileID: 1520571868060098297}
+  - component: {fileID: 4026954174374121562}
   m_Layer: 0
   m_Name: Paper
   m_TagString: Untagged
@@ -836,6 +883,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &4026954174374121562
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1334916523620809619}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a6c1cef7283ae541bf17daf751d44e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoftDrape
+  lengthAxis: 1
+  rows: 14
+  columns: 5
+  curl: 0.06
+  droop: 20
+  spring: 10
+  damping: 0.8
+  anchor: {fileID: 8017645662707392953}
+  softOnlyWhenHeld: 0
+  pinEndWhenHeld: {fileID: 4168182632819159761}
 --- !u!1 &1472109669467854167
 GameObject:
   m_ObjectHideFlags: 0
@@ -1662,6 +1731,7 @@ GameObject:
   - component: {fileID: 7173605928753829708}
   - component: {fileID: 6653875572698117749}
   - component: {fileID: 8031395631353031955}
+  - component: {fileID: 7839722153904442884}
   m_Layer: 0
   m_Name: Paper
   m_TagString: Untagged
@@ -1741,6 +1811,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &7839722153904442884
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2902674372728153598}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a6c1cef7283ae541bf17daf751d44e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoftDrape
+  lengthAxis: 1
+  rows: 14
+  columns: 5
+  curl: 0.06
+  droop: 20
+  spring: 10
+  damping: 0.8
+  anchor: {fileID: 7171367789877091503}
+  softOnlyWhenHeld: 0
+  pinEndWhenHeld: {fileID: 7005280888506750948}
 --- !u!1 &3089134631932665335
 GameObject:
   m_ObjectHideFlags: 0
@@ -4044,6 +4136,7 @@ GameObject:
   - component: {fileID: 4315760617196412853}
   - component: {fileID: 6332565183015395211}
   - component: {fileID: 1482485051127942172}
+  - component: {fileID: 4298307187157563297}
   m_Layer: 0
   m_Name: Paper
   m_TagString: Untagged
@@ -4123,6 +4216,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &4298307187157563297
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8327155513718055116}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a6c1cef7283ae541bf17daf751d44e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoftDrape
+  lengthAxis: 1
+  rows: 14
+  columns: 5
+  curl: 0.06
+  droop: 20
+  spring: 10
+  damping: 0.8
+  anchor: {fileID: 5677420642856920496}
+  softOnlyWhenHeld: 0
+  pinEndWhenHeld: {fileID: 8438948631834100733}
 --- !u!1 &8864707745611903536
 GameObject:
   m_ObjectHideFlags: 0

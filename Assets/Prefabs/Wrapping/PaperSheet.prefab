@@ -250,6 +250,7 @@ GameObject:
   - component: {fileID: 2934402742352481454}
   - component: {fileID: 1309356086108065606}
   - component: {fileID: 1508270185005763634}
+  - component: {fileID: 5563358637185522408}
   m_Layer: 0
   m_Name: Paper
   m_TagString: Untagged
@@ -364,3 +365,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Cuttable
   cutType: 2
   minLength: 0.03
+  scrapThickness: 0
+  removeOnCut: []
+--- !u!114 &5563358637185522408
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8172122605672535138}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a6c1cef7283ae541bf17daf751d44e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoftDrape
+  lengthAxis: 1
+  rows: 14
+  columns: 5
+  curl: 0.08
+  droop: 50
+  spring: 12
+  damping: 0.8
+  anchor: {fileID: 0}
+  softOnlyWhenHeld: 1
+  pinEndWhenHeld: {fileID: 0}
