@@ -71,6 +71,18 @@ public class FlowerEncyclopedia : MonoBehaviour
     public int Spread { get { return spread; } }
     public bool IsOpen { get { return isOpen; } }
     public int LastSpread { get { return entries.Count / 2; } }
+    // true while a page or the cover is moving
+    public bool IsBusy { get { return busy; } }
+
+    // the entries on the open pages (null for the inside of the cover or an empty page)
+    public Entry LeftEntry { get { return spread > 0 ? EntryAt(2 * spread - 1) : null; } }
+    public Entry RightEntry { get { return EntryAt(2 * spread); } }
+
+    public Entry EntryAt(int index)
+    {
+        if (index < 0 || index >= entries.Count) return null;
+        return entries[index];
+    }
 
     const int Columns = 28;
     const int Rows = 8;
@@ -350,7 +362,7 @@ public class FlowerEncyclopedia : MonoBehaviour
         return defaultLockedPage != null ? defaultLockedPage : blankPage;
     }
 
-    bool IsDiscovered(Entry entry)
+    public bool IsDiscovered(Entry entry)
     {
         if (unlockEverything || string.IsNullOrEmpty(entry.flowerName)) return true;
         string key = Key(entry.flowerName, entry.colorName);

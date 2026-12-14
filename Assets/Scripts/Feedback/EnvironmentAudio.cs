@@ -29,6 +29,13 @@ public class EnvironmentAudio : MonoBehaviour
     public float eveningVolume = 0.16f;
     public float eveningFadeDuration = 2.5f;
 
+    [Header("Voices")]
+    [Tooltip("Music and ambience go down to this part of their volume while a customer or the book is talking (1 = no change)")]
+    [Range(0f, 1f)]
+    public float volumeWhileTalking = 0.35f;
+    [Tooltip("Seconds to go down / back up")]
+    public float talkFadeDuration = 0.4f;
+
     [Header("Scene links (auto-found if empty)")]
     public GameLoop gameLoop;
 
@@ -39,6 +46,7 @@ public class EnvironmentAudio : MonoBehaviour
     readonly List<int> playlist = new List<int>();
     int lastTrackIndex = -1;
     bool isFadingOutMusic;
+    float talkVolume = 1f;   // 1 = normal, lower while a voice is talking
 
     void Awake()
     {
@@ -71,12 +79,15 @@ public class EnvironmentAudio : MonoBehaviour
 
     void Update()
     {
-        UpdateAmbience(birdsSource, birdsAmbience, ShouldPlayBirds(), birdsVolume, birdsFadeDuration);
-        UpdateAmbience(eveningSource, eveningAmbience, ShouldPlayEvening(), eveningVolume, eveningFadeDuration);
+        float talkTarget = Voice.IsTalking ? volumeWhileTalking : 1f;
+        talkVolume = Mathf.MoveTowards(talkVolume, talkTarget, Time.deltaTime / Mathf.Max(0.05f, talkFadeDuration));
+
+        UpdateAmbience(birdsSource, birdsAmbience, ShouldPlayBirds(), birdsVolume * talkVolume, birdsFadeDuration);
+        UpdateAmbience(eveningSource, eveningAmbience, ShouldPlayEvening(), eveningVolume * talkVolume, eveningFadeDuration);
 
         if (!isFadingOutMusic && musicSource != null && musicSource.isPlaying)
         {
-            musicSource.volume = musicVolume;
+            musicSource.volume = musicVolume * talkVolume;
         }
     }
 
@@ -173,7 +184,7 @@ public class EnvironmentAudio : MonoBehaviour
 
             isFadingOutMusic = false;
             musicSource.clip = clip;
-            musicSource.volume = musicVolume;
+            musicSource.volume = musicVolume * talkVolume;
             musicSource.Play();
 
             float fadeDuration = Mathf.Min(trackFadeOutDuration, clip.length * 0.4f);

@@ -1,0 +1,105 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+// The narrator of the Flower Encyclopedia.
+// Every open page of a discovered flower has a small speaker in its corner:
+// press it to hear the page read aloud, press it again to stop.
+// Turning the page or closing the book stops the voice. Nothing plays by itself.
+//
+// The voices are in Resources/Voices/Encyclopedia/, with the same name as the page picture
+// (for example "Red Rose"). A page without a voice has no speaker.
+//
+// It is added to the book by itself when the game starts (VoiceSetup).
+// Add it by hand to change the settings.
+[RequireComponent(typeof(FlowerEncyclopedia))]
+public class EncyclopediaVoice : MonoBehaviour
+{
+    [Range(0f, 1f)] public float volume = 1f;
+
+    [Header("Speaker on the page")]
+    [Tooltip("Where the speaker is on the page picture: X from the left edge, Y from the bottom edge (0..1)")]
+    public Vector2 speakerSpot = new Vector2(0.885f, 0.095f);
+    public float speakerSize = 0.016f;
+
+    FlowerEncyclopedia book;
+    AudioSource source;
+    VoiceButton leftButton;
+    VoiceButton rightButton;
+    AudioClip leftClip;
+    AudioClip rightClip;
+
+    readonly Dictionary<string, AudioClip> clips = new Dictionary<string, AudioClip>();
+
+    int playingSide;      // -1 = left page, 1 = right page, 0 = none
+    int playingSpread;
+
+    void Start()
+    {
+        book = GetComponent<FlowerEncyclopedia>();
+        source = Voice.MakeSource(gameObject, volume);
+        leftButton = MakeButton(book.leftPage, -1);
+        rightButton = MakeButton(book.rightPage, 1);
+    }
+
+    VoiceButton MakeButton(Renderer page, int side)
+    {
+        if (page == null) return null;
+        // the page is a Quad: -0.5..0.5 on X and Y, the picture is seen from -Z
+        Vector3 spot = new Vector3(speakerSpot.x - 0.5f, speakerSpot.y - 0.5f, 0f);
+        VoiceButton button = VoiceButton.Create(page.transform, spot, Quaternion.identity, speakerSize, transform);
+        button.onPressed = () => OnSpeakerPressed(side);
+        button.SetVisible(false);
+        return button;
+    }
+
+    void Update()
+    {
+        bool readable = book.IsOpen && !book.IsBusy;
+
+        leftClip = readable ? ClipOf(book.LeftEntry) : null;
+        rightClip = readable ? ClipOf(book.RightEntry) : null;
+        if (leftButton != null) leftButton.SetVisible(leftClip != null);
+        if (rightButton != null) rightButton.SetVisible(rightClip != null);
+
+        // the page that was read is not open any more
+        if (playingSide != 0 && (!readable || book.Spread != playingSpread))
+        {
+            source.Stop();
+            playingSide = 0;
+        }
+        if (playingSide != 0 && !source.isPlaying) playingSide = 0;
+
+        if (leftButton != null) leftButton.playing = playingSide == -1;
+        if (rightButton != null) rightButton.playing = playingSide == 1;
+    }
+
+    AudioClip ClipOf(FlowerEncyclopedia.Entry entry)
+    {
+        if (entry == null || entry.page == null || !book.IsDiscovered(entry)) return null;
+
+        AudioClip clip;
+        if (!clips.TryGetValue(entry.page.name, out clip))
+        {
+            clip = Resources.Load<AudioClip>("Voices/Encyclopedia/" + entry.page.name);
+            clips[entry.page.name] = clip;
+        }
+        return clip;
+    }
+
+    void OnSpeakerPressed(int side)
+    {
+        if (playingSide == side && source.isPlaying)
+        {
+            source.Stop();
+            playingSide = 0;
+            return;
+        }
+
+        AudioClip clip = side < 0 ? leftClip : rightClip;
+        if (clip == null) return;
+        source.volume = volume;
+        Voice.PlayOn(source, clip);
+        playingSide = side;
+        playingSpread = book.Spread;
+    }
+}
