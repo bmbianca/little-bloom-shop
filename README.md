@@ -1,4 +1,50 @@
 # °❀⋆.ೃ࿔*:･ little-bloom-shop °❀⋆.ೃ࿔*:･
+
+## WEEK 11 - Realistic wrapping, encyclopedia, order notepad and voices
+
+**New flower**
+- White daisy modeled in Blender, added to the scene with its own vase
+
+**Realistic wrapping and ribbon**
+- The wrapping paper is soft: it bends and drapes around the bouquet and is laid as a rhombus
+- Paper and ribbon stay soft in the hand while you carry them
+- A glowing halo shows where to place the paper
+- New ribbon bow modeled in Blender, with tails that swing with physics
+- Better flower arrangement inside the bouquet
+
+**Flower Encyclopedia**
+- A real 3D book on the desk: the cover opens and the pages bend and curl when they turn
+- Touch the right half for the next page, the left half for the previous one
+- 19 illustrated pages designed in Canva, one for each flower and color: feeling, perfect for, description and a "did you know?"
+- Flowers you have not discovered yet show a locked page
+
+**Order notepad**
+- Orders are written on a notepad with a spiral, each order on its own page
+- When a new customer comes, lift the page over the spiral to turn it
+- Leaf back through older orders like in a real notepad
+- Pull a turned page off the spiral: it tears off and crumples into a paper ball in your hand, ready to be thrown in the trash
+- A wooden TAKEN stamp: pick it up and stamp the order to take it
+
+**Voices**
+- Every customer reads their order out loud when it appears, with a voice that fits their gender and age
+- When the bouquet is delivered, the customer reads the review: the stars in words and their reply
+- The encyclopedia has its own narrator voice that reads the pages, with pauses between sections
+- A small speaker icon on each page plays the voice again, tap again to stop; nothing plays just by walking close
+- Only one voice talks at a time, and the music goes quieter while someone is talking
+
+**Use of AI**
+- The voices were generated with Kokoro, an open-source AI text-to-speech model (Apache 2.0), from the order and page texts
+- An AI assistant (Claude) helped write the scripts for the voices and for the notepad
+
+**Next steps**
+- Sunflower and tulip models
+- Wall panel with achievements that unlock flowers
+- A small card attached to the bouquet
+- A cozier shop and a playtest in the lab
+
+**Demo Video**
+https://drive.google.com/file/d/11VK0bxZpkdBfdf_TktyqscAyfHrgRjpx/view?usp=sharing
+
 ## WEEK 10 - Sounds, effects, guide mode and new flowers
 
 **Guide mode**
