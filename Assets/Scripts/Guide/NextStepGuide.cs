@@ -7,7 +7,7 @@ using UnityEngine;
 // Objects get a GuideTarget with the name of their step. Little Bloom > Set Up Next-Step Guide
 // adds them all by itself.
 //
-// Steps: sign -> notebook -> paper -> vase (flowers) -> flap (fold) -> ribbon -> bell
+// Steps: sign -> phone -> notebook -> paper -> vase (flowers) -> flap (fold) -> ribbon -> bell
 // While you make the bouquet, the vases with the flowers of the order stay marked (a bit softer)
 // until you start folding the paper, so you can add as many flowers as you want.
 public class NextStepGuide : MonoBehaviour
@@ -41,6 +41,7 @@ public class NextStepGuide : MonoBehaviour
     public float secondsOnThisStep;
 
     float stepStartTime;
+    InstantCamera instantCamera;
 
     void Reset()
     {
@@ -207,6 +208,11 @@ public class NextStepGuide : MonoBehaviour
             case GameLoop.State.DayOver:
                 primary = "sign";
                 return;
+            case GameLoop.State.PhoneRinging:
+                primary = "phone";
+                return;
+            case GameLoop.State.OnPhone:
+                return;   // the customer is talking
             case GameLoop.State.OrderWaiting:
                 primary = "notebook";
                 return;
@@ -219,7 +225,14 @@ public class NextStepGuide : MonoBehaviour
         if (station == null || station.bouquet == null) return;
         Bouquet bouquet = station.bouquet;
 
-        if (bouquet.isTied) { primary = "bell"; return; }
+        if (bouquet.isTied)
+        {
+            primary = "bell";
+            // a softer hint: a photo before the customer takes the bouquet
+            if (instantCamera == null) instantCamera = FindFirstObjectByType<InstantCamera>();
+            if (instantCamera != null && !instantCamera.HasPhotoOf(gameLoop.CurrentOrder)) secondary = "camera";
+            return;
+        }
         if (bouquet.isWrapped) { primary = "ribbon"; return; }
         if (station.laidPaper == null || !station.laidPaper.activeSelf) { primary = "paper"; return; }
 

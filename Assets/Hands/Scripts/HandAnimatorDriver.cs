@@ -22,6 +22,8 @@ public class HandAnimatorDriver : MonoBehaviour
     static readonly int TriggerId = Animator.StringToHash("Trigger");
 
     float grip, trigger;
+    public float GripValue { get { return grip; } }         // used by HandFit
+    public float TriggerValue { get { return trigger; } }
 
     void Awake()
     {
@@ -75,7 +77,7 @@ public class HandAnimatorDriver : MonoBehaviour
 
         if (logValues) Debug.Log($"{name}: grip={grip:F2} trigger={trigger:F2}");
 
-        if (animator != null && animator.runtimeAnimatorController != null)
+        if (animator != null && animator.enabled && animator.runtimeAnimatorController != null)
         {
             animator.SetFloat(GripId, grip);
             animator.SetFloat(TriggerId, trigger);

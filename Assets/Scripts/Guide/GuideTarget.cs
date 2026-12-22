@@ -4,7 +4,7 @@ using UnityEngine;
 
 // Put this on an object the player has to touch at some step of the game.
 // "Step Id" tells the NextStepGuide when this object is the next thing to do:
-//   sign, notebook, paper, vase, flap, ribbon, bell
+//   sign, phone, notebook, paper, vase, flap, ribbon, bell, camera
 // When it is the next step, a golden outline pulses around the object (its real shape),
 // with a very faint glow behind it. Everything is made in code: no prefab, no material to set up.
 // The outline shader is Assets/Resources/GuideOutline.shader.
@@ -12,7 +12,7 @@ public class GuideTarget : MonoBehaviour
 {
     public static readonly List<GuideTarget> All = new List<GuideTarget>();
 
-    [Tooltip("sign, notebook, paper, vase, flap, ribbon, bell, scrap or trash")]
+    [Tooltip("sign, phone, notebook, paper, vase, flap, ribbon, bell, camera, scrap or trash")]
     public string stepId = "";
     [Tooltip("On = this target lights itself (scraps, trash bin); the step guide does not control it")]
     public bool standalone = false;

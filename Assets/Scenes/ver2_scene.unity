@@ -2410,10 +2410,18 @@ PrefabInstance:
     - target: {fileID: 6831520522564930675, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 8d8b2c56d9bae584a823ab4a2edc828c, type: 2}
+      objectReference: {fileID: 2100000, guid: 2844349b6c18e44438116fb4e6a52199, type: 2}
+    - target: {fileID: 6872406618466660018, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8877177980677234388, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_SelectActionTrigger
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 9124527054769015467, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7442,62 +7450,7 @@ MonoBehaviour:
     requiredUnlocks: 0
     happyReply: Oh, he will understand right away. Thank you!
     sadReply: Hmm, these don't really say 'I love you'...
-  - clientName: Andrei
-    request: My teacher helped me so much this year. I want to thank her properly.
-    goodFlowers:
-    - Rose/Pink
-    requiredUnlocks: 0
-    happyReply: She'll know exactly what I mean. Thanks!
-    sadReply: I'm not sure this says 'thank you'...
-  - clientName: Maria
-    request: My piano teacher is retiring after 40 years. I want her to know how
-      much I admire her.
-    goodFlowers:
-    - Lily/Pink
-    requiredUnlocks: 0
-    happyReply: She'll feel so appreciated, thank you!
-    sadReply: Hmm, this doesn't really say how much I admire her...
-  - clientName: Sofia
-    request: My best friend is moving abroad next week. I want something bright and
-      exotic, as beautiful as she is.
-    goodFlowers:
-    - Hibiscus/Red
-    requiredUnlocks: 0
-    happyReply: So bright and beautiful, just like her. Thank you!
-    sadReply: Hmm, this doesn't feel exotic at all...
-  - clientName: Elena
-    request: My grandmother passed away last week. I need flowers for the funeral.
-    goodFlowers:
-    - Calla Lily/White
-    requiredUnlocks: 0
-    happyReply: They are beautiful and calm. Thank you.
-    sadReply: These feel too cheerful for a funeral...
-  - clientName: Radu
-    request: My best friend just got her dream job! Let's celebrate her success.
-    goodFlowers:
-    - Lily/Orange
-    - Rose/Yellow
-    requiredUnlocks: 0
-    happyReply: So bright and happy, she'll love it!
-    sadReply: Hmm, this doesn't feel like a celebration.
-  - clientName: Ioana
-    request: My sister has her final exams next week and she's really stressed. Something
-      to calm her down.
-    goodFlowers:
-    - Lavender/Purple
-    - Rose/Yellow
-    requiredUnlocks: 0
-    happyReply: Perfect, this will help her relax.
-    sadReply: I'm not sure this will calm her...
-  - clientName: Mihai
-    request: My sister just had a baby girl! Something sweet and innocent for the
-      new mom.
-    goodFlowers:
-    - Lily/White
-    - Daisy/White
-    requiredUnlocks: 0
-    happyReply: So sweet, just like the baby!
-    sadReply: Hmm, not quite right for a newborn.
+    voiceFolder: 
   - clientName: Vlad
     request: I have a first date tonight. I want to tell her how I feel, without
       saying it.
@@ -7507,6 +7460,70 @@ MonoBehaviour:
     requiredUnlocks: 1
     happyReply: Wish me luck! Thank you!
     sadReply: I don't think this says what I feel...
+    voiceFolder: 
+  - clientName: Ioana
+    request: My sister has her final exams next week and she's really stressed. Something
+      to calm her down.
+    goodFlowers:
+    - Lavender/Purple
+    - Rose/Yellow
+    requiredUnlocks: 0
+    happyReply: Perfect, this will help her relax.
+    sadReply: I'm not sure this will calm her...
+    voiceFolder: 
+  - clientName: Andrei
+    request: My teacher helped me so much this year. I want to thank her properly.
+    goodFlowers:
+    - Rose/Pink
+    requiredUnlocks: 0
+    happyReply: She'll know exactly what I mean. Thanks!
+    sadReply: I'm not sure this says 'thank you'...
+    voiceFolder: 
+  - clientName: Maria
+    request: My piano teacher is retiring after 40 years. I want her to know how
+      much I admire her.
+    goodFlowers:
+    - Lily/Pink
+    requiredUnlocks: 0
+    happyReply: She'll feel so appreciated, thank you!
+    sadReply: Hmm, this doesn't really say how much I admire her...
+    voiceFolder: 
+  - clientName: Sofia
+    request: My best friend is moving abroad next week. I want something bright and
+      exotic, as beautiful as she is.
+    goodFlowers:
+    - Hibiscus/Red
+    requiredUnlocks: 0
+    happyReply: So bright and beautiful, just like her. Thank you!
+    sadReply: Hmm, this doesn't feel exotic at all...
+    voiceFolder: 
+  - clientName: Elena
+    request: My grandmother passed away last week. I need flowers for the funeral.
+    goodFlowers:
+    - Calla Lily/White
+    requiredUnlocks: 0
+    happyReply: They are beautiful and calm. Thank you.
+    sadReply: These feel too cheerful for a funeral...
+    voiceFolder: 
+  - clientName: Radu
+    request: My best friend just got her dream job! Let's celebrate her success.
+    goodFlowers:
+    - Lily/Orange
+    - Rose/Yellow
+    requiredUnlocks: 0
+    happyReply: So bright and happy, she'll love it!
+    sadReply: Hmm, this doesn't feel like a celebration.
+    voiceFolder: 
+  - clientName: Mihai
+    request: My sister just had a baby girl! Something sweet and innocent for the
+      new mom.
+    goodFlowers:
+    - Lily/White
+    - Daisy/White
+    requiredUnlocks: 0
+    happyReply: So sweet, just like the baby!
+    sadReply: Hmm, not quite right for a newborn.
+    voiceFolder: 
   - clientName: Cristina
     request: It's Mother's Day on Sunday. Something that shows how much I love my
       mom.
@@ -7516,6 +7533,56 @@ MonoBehaviour:
     requiredUnlocks: 0
     happyReply: Mom is going to cry, thank you!
     sadReply: This doesn't really feel like it's for my mom...
+    voiceFolder: 
+  followUps:
+  - client: Vlad
+    daysLater: 1
+    ifHappy:
+      clientName: Vlad
+      request: Hi, it's Vlad! The date was perfect, and she kept your flowers. We've
+        been together for a month now, and I want to tell her how much I love her.
+      goodFlowers:
+      - Rose/Red
+      - Carnation/Red
+      - Tulip/Red
+      requiredUnlocks: 0
+      happyReply: She's going to love them. You're our lucky flower shop!
+      sadReply: Hmm, I was hoping for something more romantic...
+      voiceFolder: VladGood
+    ifSad:
+      clientName: Vlad
+      request: Hi, it's Vlad. The date didn't go so well. I think the flowers said
+        the wrong thing. Can you help me ask her for a new beginning?
+      goodFlowers:
+      - Daffodil/Yellow
+      - Daisy/White
+      requiredUnlocks: 0
+      happyReply: A fresh start. Thank you, I needed that!
+      sadReply: I don't think this says 'let's start over'...
+      voiceFolder: VladBad
+  - client: Ioana
+    daysLater: 1
+    ifHappy:
+      clientName: Ioana
+      request: It's Ioana again! My sister slept so well, and she passed all her
+        exams! I'm so proud of her. Now we need something to celebrate!
+      goodFlowers:
+      - Lily/Orange
+      - Rose/Yellow
+      requiredUnlocks: 0
+      happyReply: She did it, and these flowers say it perfectly!
+      sadReply: Hmm, this doesn't feel like a celebration.
+      voiceFolder: IoanaGood
+    ifSad:
+      clientName: Ioana
+      request: It's Ioana again. My sister is still stressed, and now she can't sleep.
+        Can we try once more, with something really calm?
+      goodFlowers:
+      - Lavender/Purple
+      requiredUnlocks: 0
+      happyReply: So peaceful. Finally, some good sleep!
+      sadReply: I'm not sure this will help her sleep...
+      voiceFolder: IoanaBad
   ordersPerDay: 3
   delayBeforeOrder: 3
   resultTime: 6
@@ -7525,7 +7592,7 @@ MonoBehaviour:
   notebook: {fileID: 1801447317}
   deliveryArea:
     m_Center: {x: 0, y: 1.31, z: 2.15}
-    m_Extent: {x: 0.65000004, y: 0.3, z: 0.34999996}
+    m_Extent: {x: 0.85, y: 0.3, z: 0.34999996}
   sign: {fileID: 1307497310}
   dayCycle: {fileID: 301943763}
   scoreBoard: {fileID: 301943762}
@@ -7533,6 +7600,7 @@ MonoBehaviour:
   encyclopedia: {fileID: 301943760}
   trashBin: {fileID: 2083629147}
   notepad: {fileID: 1801447321}
+  phone: {fileID: 1223839490}
   newOrderSound: {fileID: 8300000, guid: fb7cc58203580f249bec4a83c7709ff6, type: 3}
   goodResultSound: {fileID: 0}
   badResultSound: {fileID: 0}
@@ -26120,7 +26188,7 @@ Mesh:
     vertexCount: 24
     localAABB:
       m_Center: {x: 0, y: 0, z: 0}
-      m_Extent: {x: 0.6, y: 0.5, z: 0.3}
+      m_Extent: {x: 0.8, y: 0.5, z: 0.3}
   m_Shapes:
     vertices: []
     shapes: []
@@ -26199,7 +26267,7 @@ Mesh:
       format: 0
       dimension: 0
     m_DataSize: 1152
-    _typelessdata: 9a9919bf000000bf9a99993e00000000000000000000803f000080bf0000000000000000000080bf9a99993f000000009a99193f000000bf9a99993e00000000000000000000803f000080bf0000000000000000000080bf00000000000000009a9919bf0000003f9a99993e00000000000000000000803f000080bf0000000000000000000080bf9a99993f0000803f9a99193f0000003f9a99993e00000000000000000000803f000080bf0000000000000000000080bf000000000000803f9a99193f000000bf9a99993e0000803f000000000000000000000000000000000000803f000080bf9a99193f000000009a99193f000000bf9a9999be0000803f000000000000000000000000000000000000803f000080bf00000000000000009a99193f0000003f9a99993e0000803f000000000000000000000000000000000000803f000080bf9a99193f0000803f9a99193f0000003f9a9999be0000803f000000000000000000000000000000000000803f000080bf000000000000803f9a99193f000000bf9a9999be0000000000000000000080bf0000803f0000000000000000000080bf9a99993f000000009a9919bf000000bf9a9999be0000000000000000000080bf0000803f0000000000000000000080bf00000000000000009a99193f0000003f9a9999be0000000000000000000080bf0000803f0000000000000000000080bf9a99993f0000803f9a9919bf0000003f9a9999be0000000000000000000080bf0000803f0000000000000000000080bf000000000000803f9a9919bf000000bf9a9999be000080bf00000000000000000000000000000000000080bf000080bf9a99193f000000009a9919bf000000bf9a99993e000080bf00000000000000000000000000000000000080bf000080bf00000000000000009a9919bf0000003f9a9999be000080bf00000000000000000000000000000000000080bf000080bf9a99193f0000803f9a9919bf0000003f9a99993e000080bf00000000000000000000000000000000000080bf000080bf000000000000803f9a9919bf0000003f9a99993e000000000000803f000000000000803f0000000000000000000080bf000000000000803f9a99193f0000003f9a99993e000000000000803f000000000000803f0000000000000000000080bf9a99993f0000803f9a9919bf0000003f9a9999be000000000000803f000000000000803f0000000000000000000080bf00000000cccccc3e9a99193f0000003f9a9999be000000000000803f000000000000803f0000000000000000000080bf9a99993fcccccc3e9a9919bf000000bf9a9999be00000000000080bf00000000000080bf0000000000000000000080bf9a99993fcccccc3e9a99193f000000bf9a9999be00000000000080bf00000000000080bf0000000000000000000080bf00000000cccccc3e9a9919bf000000bf9a99993e00000000000080bf00000000000080bf0000000000000000000080bf9a99993f0000803f9a99193f000000bf9a99993e00000000000080bf00000000000080bf0000000000000000000080bf000000000000803f
+    _typelessdata: cdcc4cbf000000bf9a99993e00000000000000000000803f000080bf0000000000000000000080bfcdcccc3f00000000cdcc4c3f000000bf9a99993e00000000000000000000803f000080bf0000000000000000000080bf0000000000000000cdcc4cbf0000003f9a99993e00000000000000000000803f000080bf0000000000000000000080bfcdcccc3f0000803fcdcc4c3f0000003f9a99993e00000000000000000000803f000080bf0000000000000000000080bf000000000000803fcdcc4c3f000000bf9a99993e0000803f000000000000000000000000000000000000803f000080bf9a99193f00000000cdcc4c3f000000bf9a9999be0000803f000000000000000000000000000000000000803f000080bf0000000000000000cdcc4c3f0000003f9a99993e0000803f000000000000000000000000000000000000803f000080bf9a99193f0000803fcdcc4c3f0000003f9a9999be0000803f000000000000000000000000000000000000803f000080bf000000000000803fcdcc4c3f000000bf9a9999be0000000000000000000080bf0000803f0000000000000000000080bfcdcccc3f00000000cdcc4cbf000000bf9a9999be0000000000000000000080bf0000803f0000000000000000000080bf0000000000000000cdcc4c3f0000003f9a9999be0000000000000000000080bf0000803f0000000000000000000080bfcdcccc3f0000803fcdcc4cbf0000003f9a9999be0000000000000000000080bf0000803f0000000000000000000080bf000000000000803fcdcc4cbf000000bf9a9999be000080bf00000000000000000000000000000000000080bf000080bf9a99193f00000000cdcc4cbf000000bf9a99993e000080bf00000000000000000000000000000000000080bf000080bf0000000000000000cdcc4cbf0000003f9a9999be000080bf00000000000000000000000000000000000080bf000080bf9a99193f0000803fcdcc4cbf0000003f9a99993e000080bf00000000000000000000000000000000000080bf000080bf000000000000803fcdcc4cbf0000003f9a99993e000000000000803f000000000000803f0000000000000000000080bf000000000000803fcdcc4c3f0000003f9a99993e000000000000803f000000000000803f0000000000000000000080bfcdcccc3f0000803fcdcc4cbf0000003f9a9999be000000000000803f000000000000803f0000000000000000000080bf00000000cccccc3ecdcc4c3f0000003f9a9999be000000000000803f000000000000803f0000000000000000000080bfcdcccc3fcccccc3ecdcc4cbf000000bf9a9999be00000000000080bf00000000000080bf0000000000000000000080bfcdcccc3fcccccc3ecdcc4c3f000000bf9a9999be00000000000080bf00000000000080bf0000000000000000000080bf00000000cccccc3ecdcc4cbf000000bf9a99993e00000000000080bf00000000000080bf0000000000000000000080bfcdcccc3f0000803fcdcc4c3f000000bf9a99993e00000000000080bf00000000000080bf0000000000000000000080bf000000000000803f
   m_CompressedMesh:
     m_Vertices:
       m_NumItems: 0
@@ -26254,7 +26322,7 @@ Mesh:
     m_UVInfo: 0
   m_LocalAABB:
     m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0.6, y: 0.5, z: 0.3}
+    m_Extent: {x: 0.8, y: 0.5, z: 0.3}
   m_MeshUsageFlags: 0
   m_CookingOptions: 30
   m_BakedConvexCollisionMesh: 
@@ -37700,6 +37768,79 @@ MonoBehaviour:
   backGlow: 0.12
   haloSize: 0
   pulseSpeed: 0.8
+--- !u!1001 &1223839489
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1696836136}
+    m_Modifications:
+    - target: {fileID: 1834492479762610340, guid: 3fadeb87fd058914c885e240ece25d97, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.645
+      objectReference: {fileID: 0}
+    - target: {fileID: 1834492479762610340, guid: 3fadeb87fd058914c885e240ece25d97, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1834492479762610340, guid: 3fadeb87fd058914c885e240ece25d97, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.10000014
+      objectReference: {fileID: 0}
+    - target: {fileID: 1834492479762610340, guid: 3fadeb87fd058914c885e240ece25d97, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.121869296
+      objectReference: {fileID: 0}
+    - target: {fileID: 1834492479762610340, guid: 3fadeb87fd058914c885e240ece25d97, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1834492479762610340, guid: 3fadeb87fd058914c885e240ece25d97, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.9925462
+      objectReference: {fileID: 0}
+    - target: {fileID: 1834492479762610340, guid: 3fadeb87fd058914c885e240ece25d97, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1834492479762610340, guid: 3fadeb87fd058914c885e240ece25d97, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1834492479762610340, guid: 3fadeb87fd058914c885e240ece25d97, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1834492479762610340, guid: 3fadeb87fd058914c885e240ece25d97, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5980124265584480074, guid: 3fadeb87fd058914c885e240ece25d97, type: 3}
+      propertyPath: m_Name
+      value: ShopPhone
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3fadeb87fd058914c885e240ece25d97, type: 3}
+--- !u!114 &1223839490 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7563943041071916372, guid: 3fadeb87fd058914c885e240ece25d97, type: 3}
+  m_PrefabInstance: {fileID: 1223839489}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e726092c2d9ee247a8489a5baa85c21, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShopPhone
+--- !u!4 &1223839491 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1834492479762610340, guid: 3fadeb87fd058914c885e240ece25d97, type: 3}
+  m_PrefabInstance: {fileID: 1223839489}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1228330419
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -40814,6 +40955,8 @@ MonoBehaviour:
   eveningAmbience: {fileID: 8300000, guid: f0543dc8861e4244bae9d6ae10b981da, type: 3}
   eveningVolume: 0.16
   eveningFadeDuration: 2.5
+  volumeWhileTalking: 0.35
+  talkFadeDuration: 0.4
   gameLoop: {fileID: 301943764}
 --- !u!4 &1383561315
 Transform:
@@ -47844,6 +47987,72 @@ Transform:
   - {fileID: 145633128}
   m_Father: {fileID: 1977266804}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1528882054
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1977266804}
+    m_Modifications:
+    - target: {fileID: 2583125363359415338, guid: 9af0786576535094791bbcb41cedbf41, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.65
+      objectReference: {fileID: 0}
+    - target: {fileID: 2583125363359415338, guid: 9af0786576535094791bbcb41cedbf41, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.39899993
+      objectReference: {fileID: 0}
+    - target: {fileID: 2583125363359415338, guid: 9af0786576535094791bbcb41cedbf41, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 2.08
+      objectReference: {fileID: 0}
+    - target: {fileID: 2583125363359415338, guid: 9af0786576535094791bbcb41cedbf41, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.15643449
+      objectReference: {fileID: 0}
+    - target: {fileID: 2583125363359415338, guid: 9af0786576535094791bbcb41cedbf41, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2583125363359415338, guid: 9af0786576535094791bbcb41cedbf41, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.98768836
+      objectReference: {fileID: 0}
+    - target: {fileID: 2583125363359415338, guid: 9af0786576535094791bbcb41cedbf41, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2583125363359415338, guid: 9af0786576535094791bbcb41cedbf41, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2583125363359415338, guid: 9af0786576535094791bbcb41cedbf41, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2583125363359415338, guid: 9af0786576535094791bbcb41cedbf41, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5638176569481933798, guid: 9af0786576535094791bbcb41cedbf41, type: 3}
+      propertyPath: m_Name
+      value: InstantCamera
+      objectReference: {fileID: 0}
+    - target: {fileID: 8474133805945799897, guid: 9af0786576535094791bbcb41cedbf41, type: 3}
+      propertyPath: gameLoop
+      value: 
+      objectReference: {fileID: 301943764}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9af0786576535094791bbcb41cedbf41, type: 3}
+--- !u!4 &1528882055 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2583125363359415338, guid: 9af0786576535094791bbcb41cedbf41, type: 3}
+  m_PrefabInstance: {fileID: 1528882054}
+  m_PrefabAsset: {fileID: 0}
 --- !u!43 &1534597518
 Mesh:
   m_ObjectHideFlags: 0
@@ -56409,6 +56618,7 @@ Transform:
   - {fileID: 1812603658}
   - {fileID: 1801447317}
   - {fileID: 1086016245}
+  - {fileID: 1223839491}
   m_Father: {fileID: 1977266804}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!64 &1696836137
@@ -56642,54 +56852,54 @@ MonoBehaviour:
   - m_Vertices: 0b0000000e00000012000000
   m_SharedTextures: []
   m_Positions:
-  - {x: -0.6, y: -0.5, z: 0.3}
-  - {x: 0.6, y: -0.5, z: 0.3}
-  - {x: -0.6, y: 0.5, z: 0.3}
-  - {x: 0.6, y: 0.5, z: 0.3}
-  - {x: 0.6, y: -0.5, z: 0.3}
-  - {x: 0.6, y: -0.5, z: -0.3}
-  - {x: 0.6, y: 0.5, z: 0.3}
-  - {x: 0.6, y: 0.5, z: -0.3}
-  - {x: 0.6, y: -0.5, z: -0.3}
-  - {x: -0.6, y: -0.5, z: -0.3}
-  - {x: 0.6, y: 0.5, z: -0.3}
-  - {x: -0.6, y: 0.5, z: -0.3}
-  - {x: -0.6, y: -0.5, z: -0.3}
-  - {x: -0.6, y: -0.5, z: 0.3}
-  - {x: -0.6, y: 0.5, z: -0.3}
-  - {x: -0.6, y: 0.5, z: 0.3}
-  - {x: -0.6, y: 0.5, z: 0.3}
-  - {x: 0.6, y: 0.5, z: 0.3}
-  - {x: -0.6, y: 0.5, z: -0.3}
-  - {x: 0.6, y: 0.5, z: -0.3}
-  - {x: -0.6, y: -0.5, z: -0.3}
-  - {x: 0.6, y: -0.5, z: -0.3}
-  - {x: -0.6, y: -0.5, z: 0.3}
-  - {x: 0.6, y: -0.5, z: 0.3}
+  - {x: -0.8, y: -0.5, z: 0.3}
+  - {x: 0.8, y: -0.5, z: 0.3}
+  - {x: -0.8, y: 0.5, z: 0.3}
+  - {x: 0.8, y: 0.5, z: 0.3}
+  - {x: 0.8, y: -0.5, z: 0.3}
+  - {x: 0.8, y: -0.5, z: -0.3}
+  - {x: 0.8, y: 0.5, z: 0.3}
+  - {x: 0.8, y: 0.5, z: -0.3}
+  - {x: 0.8, y: -0.5, z: -0.3}
+  - {x: -0.8, y: -0.5, z: -0.3}
+  - {x: 0.8, y: 0.5, z: -0.3}
+  - {x: -0.8, y: 0.5, z: -0.3}
+  - {x: -0.8, y: -0.5, z: -0.3}
+  - {x: -0.8, y: -0.5, z: 0.3}
+  - {x: -0.8, y: 0.5, z: -0.3}
+  - {x: -0.8, y: 0.5, z: 0.3}
+  - {x: -0.8, y: 0.5, z: 0.3}
+  - {x: 0.8, y: 0.5, z: 0.3}
+  - {x: -0.8, y: 0.5, z: -0.3}
+  - {x: 0.8, y: 0.5, z: -0.3}
+  - {x: -0.8, y: -0.5, z: -0.3}
+  - {x: 0.8, y: -0.5, z: -0.3}
+  - {x: -0.8, y: -0.5, z: 0.3}
+  - {x: 0.8, y: -0.5, z: 0.3}
   m_Textures0:
-  - {x: 1.2, y: 0}
+  - {x: 1.6, y: 0}
   - {x: 0, y: 0}
-  - {x: 1.2, y: 1}
+  - {x: 1.6, y: 1}
   - {x: 0, y: 1}
   - {x: 0.6, y: 0}
   - {x: 0, y: 0}
   - {x: 0.6, y: 1}
   - {x: 0, y: 1}
-  - {x: 1.2, y: 0}
+  - {x: 1.6, y: 0}
   - {x: 0, y: 0}
-  - {x: 1.2, y: 1}
+  - {x: 1.6, y: 1}
   - {x: 0, y: 1}
   - {x: 0.6, y: 0}
   - {x: 0, y: 0}
   - {x: 0.6, y: 1}
   - {x: 0, y: 1}
   - {x: 0, y: 1}
-  - {x: 1.2, y: 1}
+  - {x: 1.6, y: 1}
   - {x: 0, y: 0.39999998}
-  - {x: 1.2, y: 0.39999998}
-  - {x: 1.2, y: 0.39999998}
+  - {x: 1.6, y: 0.39999998}
+  - {x: 1.6, y: 0.39999998}
   - {x: 0, y: 0.39999998}
-  - {x: 1.2, y: 1}
+  - {x: 1.6, y: 1}
   - {x: 0, y: 1}
   m_Textures2: []
   m_Textures3: []
@@ -56727,7 +56937,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 950062928}
-  m_VersionIndex: 1798
+  m_VersionIndex: 1801
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -56994,6 +57204,68 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1712660094}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &1727802006
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1977266804}
+    m_Modifications:
+    - target: {fileID: 3000693803825019404, guid: c1f3bebc6642c264d88d1dfe6dc8a795, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.98
+      objectReference: {fileID: 0}
+    - target: {fileID: 3000693803825019404, guid: c1f3bebc6642c264d88d1dfe6dc8a795, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.100000024
+      objectReference: {fileID: 0}
+    - target: {fileID: 3000693803825019404, guid: c1f3bebc6642c264d88d1dfe6dc8a795, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -2.569
+      objectReference: {fileID: 0}
+    - target: {fileID: 3000693803825019404, guid: c1f3bebc6642c264d88d1dfe6dc8a795, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3000693803825019404, guid: c1f3bebc6642c264d88d1dfe6dc8a795, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3000693803825019404, guid: c1f3bebc6642c264d88d1dfe6dc8a795, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3000693803825019404, guid: c1f3bebc6642c264d88d1dfe6dc8a795, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3000693803825019404, guid: c1f3bebc6642c264d88d1dfe6dc8a795, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3000693803825019404, guid: c1f3bebc6642c264d88d1dfe6dc8a795, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3000693803825019404, guid: c1f3bebc6642c264d88d1dfe6dc8a795, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5958683350603335299, guid: c1f3bebc6642c264d88d1dfe6dc8a795, type: 3}
+      propertyPath: m_Name
+      value: PhotoWall
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c1f3bebc6642c264d88d1dfe6dc8a795, type: 3}
+--- !u!4 &1727802007 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3000693803825019404, guid: c1f3bebc6642c264d88d1dfe6dc8a795, type: 3}
+  m_PrefabInstance: {fileID: 1727802006}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1751195743
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -60558,6 +60830,8 @@ Transform:
   - {fileID: 1669984760}
   - {fileID: 1440717230}
   - {fileID: 2083629145}
+  - {fileID: 1528882055}
+  - {fileID: 1727802007}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1984341594

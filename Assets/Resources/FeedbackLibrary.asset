@@ -142,3 +142,39 @@ MonoBehaviour:
     vfxPrefab: {fileID: 42717468269149828, guid: 8d0c3ae6c727f654bba62f8f5088d1d4, type: 3}
     hapticAmplitude: 0
     hapticDuration: 0
+  - id: phone_pick_up
+    clips:
+    - {fileID: 8300000, guid: f9a62623d64cb6e4a8d1f16364eb1643, type: 3}
+    volume: 0.8
+    pitchVariation: 0.03
+    startTime: 0
+    vfxPrefab: {fileID: 0}
+    hapticAmplitude: 0.35
+    hapticDuration: 0.06
+  - id: phone_hang_up
+    clips:
+    - {fileID: 8300000, guid: 13253d7b0088c5145bb1efb4e547dfa7, type: 3}
+    volume: 0.8
+    pitchVariation: 0.03
+    startTime: 0
+    vfxPrefab: {fileID: 0}
+    hapticAmplitude: 0.35
+    hapticDuration: 0.06
+  - id: camera_shutter
+    clips:
+    - {fileID: 8300000, guid: 8b7f610e3a37f08458182890ad5fc91e, type: 3}
+    volume: 0.8
+    pitchVariation: 0.03
+    startTime: 0
+    vfxPrefab: {fileID: 0}
+    hapticAmplitude: 0.5
+    hapticDuration: 0.08
+  - id: photo_pin
+    clips:
+    - {fileID: 8300000, guid: 1b2628f2a9a29f14d82556b7b4b350ba, type: 3}
+    volume: 0.8
+    pitchVariation: 0.03
+    startTime: 0
+    vfxPrefab: {fileID: 0}
+    hapticAmplitude: 0.5
+    hapticDuration: 0.08

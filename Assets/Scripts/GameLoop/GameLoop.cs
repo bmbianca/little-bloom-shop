@@ -10,6 +10,8 @@ using UnityEngine;
 //        (with the notepad: turn the page, then stamp the order TAKEN),
 //        make the bouquet, put it on the main desk, press the desk bell,
 //        the bouquet is scored, the board and the sun update, the next order comes.
+// With the phone on the desk, the customer calls: pick up the receiver and the order
+// is written in the notebook while the customer talks.
 //
 // All the text the player reads is in the shop (notebook, board, book): no pop-ups.
 public class GameLoop : MonoBehaviour
@@ -20,11 +22,15 @@ public class GameLoop : MonoBehaviour
         WaitingForOrder,  // the next customer is on the way
         OrderWaiting,     // the order is in the notebook, not taken yet
         Working,          // order taken, the player makes the bouquet
-        DayOver           // all orders done, waiting for the sign to be flipped to CLOSED
+        DayOver,          // all orders done, waiting for the sign to be flipped to CLOSED
+        PhoneRinging,     // a customer is calling, waiting for the player to pick up
+        OnPhone           // the customer says the order, it is written in the notebook
     }
 
     [Header("Orders")]
     public List<OrderData> orders = new List<OrderData>();
+    [Tooltip("Customers who call again another day, happy or sad")]
+    public List<FollowUp> followUps = new List<FollowUp>();
     public int ordersPerDay = 3;
     public float delayBeforeOrder = 3f;    // seconds before the next customer
     public float resultTime = 6f;          // seconds the result stays in the notebook
@@ -43,6 +49,8 @@ public class GameLoop : MonoBehaviour
     public TrashBin trashBin;
     [Tooltip("Optional: the notepad with the spiral (pages to turn, TAKEN stamp). Empty = the plain notebook text")]
     public Notepad notepad;
+    [Tooltip("Optional: the customers call on this phone. Empty = the order just appears, with a bell")]
+    public ShopPhone phone;
 
     [Header("Sounds (optional)")]
     public AudioClip newOrderSound;
@@ -58,6 +66,8 @@ public class GameLoop : MonoBehaviour
     OrderData currentOrder;
     public OrderData CurrentOrder { get { return currentOrder; } }   // read by the NextStepGuide
     bool[] usedOrders;
+    readonly List<OrderData> callsAgain = new List<OrderData>();   // the stories that go on...
+    readonly List<int> callsAgainDay = new List<int>();            // ...and the day of the call
     List<string> todayResults = new List<string>();
     string notebookPage = "";
     bool waitingForPageTurn;
@@ -139,6 +149,7 @@ public class GameLoop : MonoBehaviour
         if (state != State.Working)
         {
             if (state == State.OrderWaiting) ShowHint("Take the order in the notebook first.");
+            if (state == State.PhoneRinging) ShowHint("The phone is ringing. Pick up the receiver.");
             return;
         }
 
@@ -245,6 +256,12 @@ public class GameLoop : MonoBehaviour
             yield break;
         }
 
+        if (phone != null)
+        {
+            yield return PhoneCall();
+            yield break;
+        }
+
         if (newOrderSound != null)
         {
             Vector3 where = notebook != null ? notebook.position : transform.position;
@@ -256,6 +273,53 @@ public class GameLoop : MonoBehaviour
 
         state = State.OrderWaiting;
         ShowPage(OrderPage(false));
+        if (notepad != null) notepad.MarkOrderOnPage();
+    }
+
+    // The phone rings until it is answered. Then the customer talks and the order is written at the same time.
+    // Hanging up too early is fine: the rest of the order is written at once.
+    IEnumerator PhoneCall()
+    {
+        while (phone.IsLifted) yield return null;   // the player still holds the receiver
+
+        state = State.PhoneRinging;
+        waitingForPageTurn = notepad != null && notepad.PageHasOrder;
+        if (waitingForPageTurn) AddNote("The phone is ringing! Pick up the receiver.");
+        else ShowPage(Title("Ring, ring!") + "\n\nThe phone is ringing. Pick up the receiver.");
+
+        phone.StartRinging();
+        while (!phone.IsLifted) yield return null;
+        phone.StopRinging();
+
+        // the page with the last order turns by itself if the player did not turn it
+        if (waitingForPageTurn && notepad.PageHasOrder) notepad.TurnPage();
+        waitingForPageTurn = false;
+
+        state = State.OnPhone;
+        ShowPage(OrderPage(false));
+        TextMeshPro text = PageText;
+        if (text != null)
+        {
+            text.maxVisibleCharacters = 0;
+            text.ForceMeshUpdate();
+        }
+        yield return new WaitForSeconds(0.5f);
+
+        AudioClip voice = OrderVoices.Load(currentOrder, "Order");
+        if (voice != null && phone.IsLifted) phone.Talk(voice);
+
+        // the writing follows the voice (a customer without a voice is written in 4 seconds)
+        float time = 0f;
+        while (phone.IsLifted && (voice != null ? phone.IsTalking : time < 4f))
+        {
+            time += Time.deltaTime;
+            float progress = voice != null ? phone.TalkProgress : time / 4f;
+            if (text != null) text.maxVisibleCharacters = Mathf.CeilToInt(text.textInfo.characterCount * progress);
+            yield return null;
+        }
+        if (text != null) text.maxVisibleCharacters = 99999;
+
+        state = State.OrderWaiting;
         if (notepad != null) notepad.MarkOrderOnPage();
     }
 
@@ -273,6 +337,16 @@ public class GameLoop : MonoBehaviour
     // When every order was used, they can come again.
     OrderData PickOrder()
     {
+        // someone from another day calls again (the first call of the day is always a new customer)
+        for (int i = 0; i < callsAgain.Count && ordersDoneToday > 0; i++)
+        {
+            if (callsAgainDay[i] > day) continue;
+            OrderData again = callsAgain[i];
+            callsAgain.RemoveAt(i);
+            callsAgainDay.RemoveAt(i);
+            return again;
+        }
+
         int unlocked = scoreBoard != null ? scoreBoard.unlockedCount : 0;
 
         for (int pass = 0; pass < 2; pass++)
@@ -289,6 +363,18 @@ public class GameLoop : MonoBehaviour
             for (int i = 0; i < usedOrders.Length; i++) usedOrders[i] = false;
         }
         return null;
+    }
+
+    // The bouquet decides how the story of this customer goes on.
+    void PlanFollowUp(OrderData order, int stars)
+    {
+        for (int i = 0; i < followUps.Count; i++)
+        {
+            FollowUp next = followUps[i];
+            if (next.client != order.clientName || order == next.ifHappy || order == next.ifSad) continue;
+            callsAgain.Add(stars >= 2 ? next.ifHappy : next.ifSad);
+            callsAgainDay.Add(day + Mathf.Max(1, next.daysLater));
+        }
     }
 
     string OrderPage(bool taken)
@@ -354,6 +440,7 @@ public class GameLoop : MonoBehaviour
             page += Small(matches + " of " + total + " flowers matched the request.");
             if (unlocked != "") page += "\n<color=#2E7D32><b>New flower unlocked: " + unlocked + "!</b></color>";
         }
+        PlanFollowUp(currentOrder, stars);
         ordersDoneToday++;
         ShowPage(page);
 

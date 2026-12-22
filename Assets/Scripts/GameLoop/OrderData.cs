@@ -13,4 +13,19 @@ public class OrderData
     public int requiredUnlocks = 0;
     [TextArea(1, 3)] public string happyReply = "It's perfect, thank you!";
     [TextArea(1, 3)] public string sadReply = "Hmm... not quite what I meant.";
+    [Tooltip("Folder in Resources/Voices/Orders. Empty = the client's name")]
+    public string voiceFolder = "";
+}
+
+// A customer who calls again another day. What they say depends on the bouquet they got.
+[System.Serializable]
+public class FollowUp
+{
+    [Tooltip("The client name of the first order")]
+    public string client = "Ana";
+    public int daysLater = 1;
+    [Tooltip("After 2 or 3 stars")]
+    public OrderData ifHappy;
+    [Tooltip("After 1 star")]
+    public OrderData ifSad;
 }

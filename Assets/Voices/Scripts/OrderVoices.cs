@@ -99,7 +99,8 @@ public class OrderVoices : MonoBehaviour
         PageVoice voice = VoiceOf(page);
         voice.order = clip;
         voice.review = null;
-        if (readNewOrders) Play(page, clip, null);
+        // with the phone, the customer already said it in the receiver
+        if (readNewOrders && gameLoop.phone == null) Play(page, clip, null);
     }
 
     void OnReview()
@@ -136,9 +137,9 @@ public class OrderVoices : MonoBehaviour
         return notepad.CurrentText != null ? notepad.CurrentText.GetComponentInParent<NotepadPage>() : null;
     }
 
-    static AudioClip Load(OrderData order, string part)
+    public static AudioClip Load(OrderData order, string part)
     {
-        string client = Regex.Replace(order.clientName ?? "", "[^A-Za-z0-9]", "");
+        string client = Regex.Replace(string.IsNullOrEmpty(order.voiceFolder) ? order.clientName ?? "" : order.voiceFolder, "[^A-Za-z0-9]", "");
         if (client == "") return null;
         return Resources.Load<AudioClip>("Voices/Orders/" + client + "/" + part);
     }
