@@ -345,6 +345,7 @@ public class WrappingStation : MonoBehaviour
 
         ribbonBow.SetActive(true);   // GrowIn on the bow makes it grow
         bouquet.isTied = true;
+        if (arranger != null) arranger.TrimStems(bouquet);   // the long stems are cut to the same length
 
         if (doneEffect != null) doneEffect.Play();
         Feedback.Play("ribbon_tied", ribbonBow.transform.position);

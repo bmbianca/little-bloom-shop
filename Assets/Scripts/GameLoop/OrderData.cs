@@ -21,7 +21,7 @@ public class OrderData
 [System.Serializable]
 public class FollowUp
 {
-    [Tooltip("The client name of the first order")]
+    [Tooltip("The client name of the first order, or the voice folder of a later one (VladGood) for a third call")]
     public string client = "Ana";
     public int daysLater = 1;
     [Tooltip("After 2 or 3 stars")]

@@ -269,13 +269,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BouquetArranger
   neck: {x: 0, y: 0.061, z: -0.026}
   rimHeight: 0.32
-  maxTilt: 20
-  stemBelowNeck: 0.1
-  lowestAboveRim: -0.03
-  highestAboveRim: 0.02
-  ringStep: 0.012
-  tiltJitter: 4
-  turnJitter: 12
+  opening: {x: 0.118, y: 0.078}
+  middleAboveRim: 0.035
+  edgeAboveRim: -0.005
+  backHigher: 0.025
+  shortStemLower: 0.05
+  leanToPlayer: 12
+  bendBelowRim: 0.1
+  bundleRadius: 0.013
+  stemsEnd: -0.1
+  endToFront: 0.019
   heightJitter: 0.01
   seed: 7
   spreadSide: 0.12

@@ -371,10 +371,16 @@ public class GameLoop : MonoBehaviour
         for (int i = 0; i < followUps.Count; i++)
         {
             FollowUp next = followUps[i];
-            if (next.client != order.clientName || order == next.ifHappy || order == next.ifSad) continue;
+            if (next.client != StoryName(order)) continue;
             callsAgain.Add(stars >= 2 ? next.ifHappy : next.ifSad);
             callsAgainDay.Add(day + Mathf.Max(1, next.daysLater));
         }
+    }
+
+    // A first order is known by its client, a later call by its voice folder.
+    static string StoryName(OrderData order)
+    {
+        return string.IsNullOrEmpty(order.voiceFolder) ? order.clientName : order.voiceFolder;
     }
 
     string OrderPage(bool taken)

@@ -7471,6 +7471,33 @@ MonoBehaviour:
     happyReply: Perfect, this will help her relax.
     sadReply: I'm not sure this will calm her...
     voiceFolder: 
+  - clientName: Sofia
+    request: My best friend is moving abroad next week. I want something bright and
+      exotic, as beautiful as she is.
+    goodFlowers:
+    - Hibiscus/Red
+    requiredUnlocks: 0
+    happyReply: So bright and beautiful, just like her. Thank you!
+    sadReply: Hmm, this doesn't feel exotic at all...
+    voiceFolder: 
+  - clientName: Mihai
+    request: My sister just had a baby girl! Something sweet and innocent for the
+      new mom.
+    goodFlowers:
+    - Lily/White
+    - Daisy/White
+    requiredUnlocks: 0
+    happyReply: So sweet, just like the baby!
+    sadReply: Hmm, not quite right for a newborn.
+    voiceFolder: 
+  - clientName: Elena
+    request: My grandmother passed away last week. I need flowers for the funeral.
+    goodFlowers:
+    - Calla Lily/White
+    requiredUnlocks: 0
+    happyReply: They are beautiful and calm. Thank you.
+    sadReply: These feel too cheerful for a funeral...
+    voiceFolder: 
   - clientName: Andrei
     request: My teacher helped me so much this year. I want to thank her properly.
     goodFlowers:
@@ -7488,23 +7515,6 @@ MonoBehaviour:
     happyReply: She'll feel so appreciated, thank you!
     sadReply: Hmm, this doesn't really say how much I admire her...
     voiceFolder: 
-  - clientName: Sofia
-    request: My best friend is moving abroad next week. I want something bright and
-      exotic, as beautiful as she is.
-    goodFlowers:
-    - Hibiscus/Red
-    requiredUnlocks: 0
-    happyReply: So bright and beautiful, just like her. Thank you!
-    sadReply: Hmm, this doesn't feel exotic at all...
-    voiceFolder: 
-  - clientName: Elena
-    request: My grandmother passed away last week. I need flowers for the funeral.
-    goodFlowers:
-    - Calla Lily/White
-    requiredUnlocks: 0
-    happyReply: They are beautiful and calm. Thank you.
-    sadReply: These feel too cheerful for a funeral...
-    voiceFolder: 
   - clientName: Radu
     request: My best friend just got her dream job! Let's celebrate her success.
     goodFlowers:
@@ -7513,16 +7523,6 @@ MonoBehaviour:
     requiredUnlocks: 0
     happyReply: So bright and happy, she'll love it!
     sadReply: Hmm, this doesn't feel like a celebration.
-    voiceFolder: 
-  - clientName: Mihai
-    request: My sister just had a baby girl! Something sweet and innocent for the
-      new mom.
-    goodFlowers:
-    - Lily/White
-    - Daisy/White
-    requiredUnlocks: 0
-    happyReply: So sweet, just like the baby!
-    sadReply: Hmm, not quite right for a newborn.
     voiceFolder: 
   - clientName: Cristina
     request: It's Mother's Day on Sunday. Something that shows how much I love my
@@ -7583,6 +7583,149 @@ MonoBehaviour:
       happyReply: So peaceful. Finally, some good sleep!
       sadReply: I'm not sure this will help her sleep...
       voiceFolder: IoanaBad
+  - client: Mrs. Ionescu
+    daysLater: 2
+    ifHappy:
+      clientName: Mr. Ionescu
+      request: Hello, this is Mr. Ionescu. My wife's flowers were wonderful. Don't
+        tell her I called! I want to answer her with flowers too. Something that
+        says I love her deeply.
+      goodFlowers:
+      - Carnation/Red
+      - Rose/Red
+      requiredUnlocks: 0
+      happyReply: She will cry again. Thank you, my friend!
+      sadReply: Hmm, I wanted to say something deeper than this.
+      voiceFolder: IonescuGood
+    ifSad:
+      clientName: Mrs. Ionescu
+      request: It's Mrs. Ionescu again. My husband looked at the flowers and only
+        said, nice. After thirty years! Let's try again. This time, make it clearly
+        romantic.
+      goodFlowers:
+      - Rose/Red
+      requiredUnlocks: 0
+      happyReply: Now he understood! He even danced with me.
+      sadReply: Oh dear. He will say nice again.
+      voiceFolder: IonescuBad
+  - client: Sofia
+    daysLater: 1
+    ifHappy:
+      clientName: Sofia
+      request: Hi, it's Sofia! My friend has moved into her new home, and your flowers
+        are on her table. I want to wish her luck with her new beginning!
+      goodFlowers:
+      - Daffodil/Yellow
+      - Daisy/White
+      requiredUnlocks: 0
+      happyReply: A new beginning, in flowers. She'll love it!
+      sadReply: Hmm, this doesn't say new beginning to me.
+      voiceFolder: SofiaGood
+    ifSad:
+      clientName: Sofia
+      request: Hi, it's Sofia. My friend didn't understand the flowers, and now she's
+        far away and feels lonely. Can we send something that simply says, you are
+        my friend?
+      goodFlowers:
+      - Rose/Yellow
+      requiredUnlocks: 0
+      happyReply: Now she knows. Best friends, even from far away!
+      sadReply: I'm not sure she will feel less lonely...
+      voiceFolder: SofiaBad
+  - client: Mihai
+    daysLater: 1
+    ifHappy:
+      clientName: Mihai
+      request: It's Mihai, the proud uncle! The baby's christening is on Sunday.
+        We need flowers as pure and innocent as she is.
+      goodFlowers:
+      - Lily/White
+      - Daisy/White
+      requiredUnlocks: 0
+      happyReply: Perfect for our little girl. Thank you!
+      sadReply: Hmm, not really right for a christening.
+      voiceFolder: MihaiGood
+    ifSad:
+      clientName: Mihai
+      request: Hi, it's Mihai. The baby cries all night, and my sister is so tired.
+        Can you make something calm, to help her rest?
+      goodFlowers:
+      - Lavender/Purple
+      requiredUnlocks: 0
+      happyReply: It smells so calm. She's already asleep!
+      sadReply: I don't think this will help her rest...
+      voiceFolder: MihaiBad
+  - client: Elena
+    daysLater: 1
+    ifHappy:
+      clientName: Elena
+      request: Hello, it's Elena. Thank you for the funeral flowers, they were beautiful.
+        I found my grandmother's old garden, and I want to bring it back to life.
+        Something for a new beginning, full of hope.
+      goodFlowers:
+      - Daffodil/Yellow
+      - Daisy/White
+      requiredUnlocks: 0
+      happyReply: Grandma would be so happy. Thank you.
+      sadReply: Hmm, I was hoping for something more hopeful.
+      voiceFolder: ElenaGood
+    ifSad:
+      clientName: Elena
+      request: Hello, it's Elena. I'm going to visit my grandmother's grave this
+        week. I would like some quiet flowers, to say how much I miss her.
+      goodFlowers:
+      - Calla Lily/White
+      requiredUnlocks: 0
+      happyReply: They are so gentle. Thank you for this.
+      sadReply: Thank you... but this isn't quite right for her.
+      voiceFolder: ElenaBad
+  - client: VladGood
+    daysLater: 2
+    ifHappy:
+      clientName: Vlad
+      request: It's Vlad! I can't believe I'm saying this, but I'm going to ask her
+        to marry me tonight! I need the most romantic flowers you have!
+      goodFlowers:
+      - Rose/Red
+      requiredUnlocks: 0
+      happyReply: She said yes! You're invited to the wedding!
+      sadReply: Hmm... maybe I should wait for another day.
+      voiceFolder: VladProposal
+    ifSad:
+      clientName: Vlad
+      request: Hi, it's Vlad. We had a fight, and it was my fault. I want to say
+        I'm sorry, and that I still love her deeply.
+      goodFlowers:
+      - Carnation/Red
+      - Rose/Red
+      requiredUnlocks: 0
+      happyReply: She forgave me. I owe you one!
+      sadReply: I think I need to say sorry again...
+      voiceFolder: VladSorry
+  - client: VladBad
+    daysLater: 2
+    ifHappy:
+      clientName: Vlad
+      request: Hi, it's Vlad. We had a fight, and it was my fault. I want to say
+        I'm sorry, and that I still love her deeply.
+      goodFlowers:
+      - Carnation/Red
+      - Rose/Red
+      requiredUnlocks: 0
+      happyReply: She forgave me. I owe you one!
+      sadReply: I think I need to say sorry again...
+      voiceFolder: VladSorry
+    ifSad:
+      clientName: Vlad
+      request: Hi, it's Vlad. We had a fight, and it was my fault. I want to say
+        I'm sorry, and that I still love her deeply.
+      goodFlowers:
+      - Carnation/Red
+      - Rose/Red
+      requiredUnlocks: 0
+      happyReply: She forgave me. I owe you one!
+      sadReply: I think I need to say sorry again...
+      voiceFolder: VladSorry
   ordersPerDay: 3
   delayBeforeOrder: 3
   resultTime: 6

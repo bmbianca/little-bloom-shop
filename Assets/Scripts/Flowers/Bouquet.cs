@@ -38,6 +38,9 @@ public class Bouquet : MonoBehaviour
         foreach (var c in flower.GetComponentsInChildren<Collider>())
             c.enabled = false;
 
+        // remember on which side of the paper it was put, it stays on that side in the bouquet
+        flower.placedSide = transform.InverseTransformPoint(flower.HeadCenter()).x;
+
         // Until the paper is wrapped, the flower lies flat on the paper
         flower.transform.SetParent(transform, false);
         flowers.Add(flower);

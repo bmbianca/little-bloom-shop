@@ -9,6 +9,9 @@ public class FlowerItem : MonoBehaviour
     [Tooltip("Filler plants (baby's breath, eucalyptus, fern) don't count when the bouquet is scored")]
     public bool isFiller = false;
 
+    // how far left (-) or right (+) of the middle the player put it on the paper, in meters
+    [System.NonSerialized] public float placedSide;
+
     // World-space center of the flower head mesh (works even when the Blender pivot is at the stem base).
     public Vector3 HeadCenter()
     {
