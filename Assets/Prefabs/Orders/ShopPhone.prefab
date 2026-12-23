@@ -523,10 +523,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShopPhone
   receiver: {fileID: 8578371613791633704}
   ringSound: {fileID: 8300000, guid: 8e075b5ac839c23489be3f6fc344dd49, type: 3}
-  ringVolume: 0.6
+  ringVolume: 0.25
   shakeAngle: 0.8
   shakeTime: 1.7
-  voiceVolume: 1
+  voiceVolume: 0.5
+  voiceBoost: 1.2
   returnTime: 0.3
 --- !u!1 &6691550065955220473
 GameObject:

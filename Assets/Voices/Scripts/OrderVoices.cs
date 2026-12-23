@@ -25,7 +25,9 @@ public class OrderVoices : MonoBehaviour
     public bool readReviews = true;
 
     [Header("Sound")]
-    [Range(0f, 1f)] public float volume = 1f;
+    [Range(0f, 1f)] public float volume = 0.5f;
+    [Tooltip("Makes the voice louder than volume 1")]
+    [Range(1f, 6f)] public float boost = 1.2f;
     [Tooltip("Pause between the order and the review when both are read")]
     public float pause = 0.6f;
 
@@ -57,6 +59,7 @@ public class OrderVoices : MonoBehaviour
         notepad = GetComponent<Notepad>();
         gameLoop = notepad.gameLoop;
         source = Voice.MakeSource(gameObject, volume);
+        VoiceBoost.AddTo(source, boost);
 
         if (gameLoop != null)
         {

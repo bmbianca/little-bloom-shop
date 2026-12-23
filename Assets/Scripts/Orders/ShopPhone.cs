@@ -14,14 +14,16 @@ public class ShopPhone : MonoBehaviour
 
     [Header("Ringing")]
     public AudioClip ringSound;
-    [Range(0f, 1f)] public float ringVolume = 0.6f;
+    [Range(0f, 1f)] public float ringVolume = 0.25f;
     [Tooltip("How much the phone shakes while the bell is ringing (degrees)")]
     public float shakeAngle = 0.8f;
     [Tooltip("The bell is heard only in the first part of the sound, the rest is a pause (seconds)")]
     public float shakeTime = 1.7f;
 
     [Header("Voice")]
-    [Range(0f, 1f)] public float voiceVolume = 1f;
+    [Range(0f, 1f)] public float voiceVolume = 0.5f;
+    [Tooltip("Makes the voice louder than volume 1")]
+    [Range(1f, 6f)] public float voiceBoost = 1.2f;
 
     [Header("Hang up")]
     public float returnTime = 0.3f;
@@ -61,10 +63,12 @@ public class ShopPhone : MonoBehaviour
 
         // the voice comes out of the receiver and sounds like an old phone line
         voiceSource = Voice.MakeSource(receiver.gameObject, voiceVolume);
-        voiceSource.minDistance = 0.6f;
+        voiceSource.spatialBlend = 0.6f;   // a bit in both ears, so it is easy to understand
+        voiceSource.minDistance = 1f;
         voiceSource.maxDistance = 4f;
-        receiver.gameObject.AddComponent<AudioHighPassFilter>().cutoffFrequency = 350f;
-        receiver.gameObject.AddComponent<AudioLowPassFilter>().cutoffFrequency = 4200f;
+        voiceSource.gameObject.AddComponent<AudioHighPassFilter>().cutoffFrequency = 300f;
+        voiceSource.gameObject.AddComponent<AudioLowPassFilter>().cutoffFrequency = 5000f;
+        VoiceBoost.AddTo(voiceSource, voiceBoost);   // after the filters, they make it quieter
 
         receiver.selectEntered.AddListener(OnPickUp);
         receiver.selectExited.AddListener(OnLetGo);

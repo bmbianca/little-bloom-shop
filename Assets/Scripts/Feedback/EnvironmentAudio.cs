@@ -9,7 +9,7 @@ public class EnvironmentAudio : MonoBehaviour
     [Header("Background music")]
     public AudioClip[] musicTracks;
     [Range(0f, 1f)]
-    public float musicVolume = 0.45f;
+    public float musicVolume = 0.04f;
     [Tooltip("Seconds to fade out the end of each song before starting the next one.")]
     public float trackFadeOutDuration = 3f;
     [Tooltip("Brief pause after fade-out before the next track starts.")]
@@ -32,7 +32,7 @@ public class EnvironmentAudio : MonoBehaviour
     [Header("Voices")]
     [Tooltip("Music and ambience go down to this part of their volume while a customer or the book is talking (1 = no change)")]
     [Range(0f, 1f)]
-    public float volumeWhileTalking = 0.35f;
+    public float volumeWhileTalking = 0.3f;
     [Tooltip("Seconds to go down / back up")]
     public float talkFadeDuration = 0.4f;
 

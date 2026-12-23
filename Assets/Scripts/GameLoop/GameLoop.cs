@@ -91,7 +91,7 @@ public class GameLoop : MonoBehaviour
 
         if (sign != null) sign.SetOpen(false, true);
         if (dayCycle != null) dayCycle.SetNight(true);
-        ShowPage(Title("Little Bloom Shop") + "\n\nFlip the sign on the door to <b>OPEN</b> to start day 1.");
+        ShowPage(Title("Little Bloom Shop") + "\n\nTurn the sign on the door, so the street sees <b>OPEN</b>, to start day 1.");
     }
 
     // ================= called by the TouchButtons =================
@@ -210,7 +210,7 @@ public class GameLoop : MonoBehaviour
             page += todayResults[i] + "\n";
         }
         if (scoreBoard != null) page += "\nShop score: " + scoreBoard.shopScore;
-        page += "\n\nFlip the sign on the door to <b>CLOSED</b>.";
+        page += "\n\nTurn the sign on the door, so the street sees <b>CLOSED</b>.";
         ShowPage(page);
     }
 
@@ -231,7 +231,7 @@ public class GameLoop : MonoBehaviour
             flowerStock.Restock();
         }
 
-        ShowPage(Title("Good night!") + "\n\nFlip the sign to <b>OPEN</b> to start day " + (day + 1) + ".");
+        ShowPage(Title("Good night!") + "\n\nTurn the sign, so the street sees <b>OPEN</b>, to start day " + (day + 1) + ".");
     }
 
     void RemoveLoosePaperAndRibbons()

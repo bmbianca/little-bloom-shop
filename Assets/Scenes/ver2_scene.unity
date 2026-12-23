@@ -40681,7 +40681,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e54edfcc9c5db24aa6e92769e8f2453, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShopSign
-  showsOpenInScene: 1
+  showsOpenInScene: 0
   flipDuration: 0.4
   flipSound: {fileID: 8300000, guid: 29d9d94105026a14b93b495a4431c378, type: 3}
   flipVolume: 0.8
@@ -41088,7 +41088,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 7443b1695bce4c7429702891ed9e5bcd, type: 3}
   - {fileID: 8300000, guid: feec98f2d44a85f4c90756e556f26f8f, type: 3}
   - {fileID: 8300000, guid: fc984432405c61649a22ad251c67d8ae, type: 3}
-  musicVolume: 0.45
+  musicVolume: 0.04
   trackFadeOutDuration: 3
   gapBetweenTracks: 0.4
   birdsAmbience: {fileID: 8300000, guid: fc53cf2b8bd142248a10ef5c4582e0ed, type: 3}
@@ -41098,7 +41098,7 @@ MonoBehaviour:
   eveningAmbience: {fileID: 8300000, guid: f0543dc8861e4244bae9d6ae10b981da, type: 3}
   eveningVolume: 0.16
   eveningFadeDuration: 2.5
-  volumeWhileTalking: 0.35
+  volumeWhileTalking: 0.3
   talkFadeDuration: 0.4
   gameLoop: {fileID: 301943764}
 --- !u!4 &1383561315

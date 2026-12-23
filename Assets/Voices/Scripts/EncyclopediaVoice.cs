@@ -14,7 +14,9 @@ using UnityEngine;
 [RequireComponent(typeof(FlowerEncyclopedia))]
 public class EncyclopediaVoice : MonoBehaviour
 {
-    [Range(0f, 1f)] public float volume = 1f;
+    [Range(0f, 1f)] public float volume = 0.5f;
+    [Tooltip("Makes the voice louder than volume 1")]
+    [Range(1f, 6f)] public float boost = 1.6f;
 
     [Header("Speaker on the page")]
     [Tooltip("Where the speaker is on the page picture: X from the left edge, Y from the bottom edge (0..1)")]
@@ -37,6 +39,7 @@ public class EncyclopediaVoice : MonoBehaviour
     {
         book = GetComponent<FlowerEncyclopedia>();
         source = Voice.MakeSource(gameObject, volume);
+        VoiceBoost.AddTo(source, boost);
         leftButton = MakeButton(book.leftPage, -1);
         rightButton = MakeButton(book.rightPage, 1);
     }

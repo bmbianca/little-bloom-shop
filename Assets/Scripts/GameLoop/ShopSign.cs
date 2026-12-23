@@ -5,7 +5,7 @@ using UnityEngine;
 // If it shows the wrong side, tick or untick "Shows Open In Scene".
 public class ShopSign : MonoBehaviour
 {
-    public bool showsOpenInScene = true;   // which side faces the player as the sign is placed in the scene
+    public bool showsOpenInScene = true;   // the sign as it is placed in the scene is the one for an open shop (OPEN toward the street)
     public float flipDuration = 0.4f;
 
     [Header("Sound (optional)")]

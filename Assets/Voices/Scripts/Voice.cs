@@ -8,14 +8,17 @@ public static class Voice
     static AudioSource current;
 
     // a 3D sound source for a voice: you hear it from the notepad or from the book
+    // it gets its own child object, so the voice effects do not change the other sounds of the owner
     public static AudioSource MakeSource(GameObject owner, float volume)
     {
-        AudioSource source = owner.AddComponent<AudioSource>();
+        GameObject child = new GameObject("Voice");
+        child.transform.SetParent(owner.transform, false);
+        AudioSource source = child.AddComponent<AudioSource>();
         source.playOnAwake = false;
         source.loop = false;
         source.volume = volume;
         source.spatialBlend = 1f;
-        source.minDistance = 1.2f;
+        source.minDistance = 2f;
         source.maxDistance = 10f;
         source.rolloffMode = AudioRolloffMode.Linear;
         source.dopplerLevel = 0f;
