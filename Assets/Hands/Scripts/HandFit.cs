@@ -254,6 +254,12 @@ public class HandFit : MonoBehaviour
         if (held.transform.GetComponent<Bouquet>() != null) return 0.018f;
         along = held.transform.right;
         if (held.transform.GetComponent<PhoneReceiver>() != null) return 0.014f;
+        CleaningTool tool = held.transform.GetComponent<CleaningTool>();   // the broom, the dustpan
+        if (tool != null)
+        {
+            along = tool.holdPoint.up;
+            return tool.handleRadius;
+        }
         return 0f;
     }
 

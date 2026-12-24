@@ -55,6 +55,9 @@ public class TrashBin : MonoBehaviour
         // the TAKEN stamp stays too
         if (item.GetComponentInChildren<TakenStamp>() != null) return;
 
+        // the broom and the dustpan too
+        if (item.GetComponentInChildren<CleaningTool>() != null) return;
+
         // only something the player can hold (or a cut scrap), and only once it is let go
         XRGrabInteractable grab = item.GetComponent<XRGrabInteractable>();
         if (grab == null && !item.CompareTag("Scrap")) return;

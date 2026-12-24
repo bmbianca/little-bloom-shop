@@ -178,3 +178,78 @@ MonoBehaviour:
     vfxPrefab: {fileID: 0}
     hapticAmplitude: 0.5
     hapticDuration: 0.08
+  - id: broom_sweep
+    clips:
+    - {fileID: 8300000, guid: 22fb8acaba144f84a8f81492f3bd48e4, type: 3}
+    - {fileID: 8300000, guid: 11535c0b91014bc794ab3ad081985913, type: 3}
+    - {fileID: 8300000, guid: df87f0afcf99420f882c01230cd62133, type: 3}
+    volume: 0.95
+    pitchVariation: 0.07
+    startTime: 0
+    vfxPrefab: {fileID: 0}
+    hapticAmplitude: 0.12
+    hapticDuration: 0.06
+  - id: dustpan_collect
+    clips:
+    - {fileID: 8300000, guid: 89f4bd8286c245518f037144c4668590, type: 3}
+    - {fileID: 8300000, guid: 77f83370c392466dbf5cebb3073f4cc2, type: 3}
+    volume: 0.6
+    pitchVariation: 0.07
+    startTime: 0
+    vfxPrefab: {fileID: 0}
+    hapticAmplitude: 0.2
+    hapticDuration: 0.04
+  - id: dustpan_down
+    clips:
+    - {fileID: 8300000, guid: 1fa400c1b05f4deab694664c7c9016c8, type: 3}
+    volume: 0.5
+    pitchVariation: 0.04
+    startTime: 0
+    vfxPrefab: {fileID: 0}
+    hapticAmplitude: 0
+    hapticDuration: 0
+  - id: tool_hang
+    clips:
+    - {fileID: 8300000, guid: 8c4604ed384a44fca35bfa6cfabef36a, type: 3}
+    volume: 0.6
+    pitchVariation: 0.04
+    startTime: 0
+    vfxPrefab: {fileID: 0}
+    hapticAmplitude: 0
+    hapticDuration: 0
+  - id: sweeper_start
+    clips:
+    - {fileID: 8300000, guid: 25a3a39c947949b98a290147d077325f, type: 3}
+    volume: 0.5
+    pitchVariation: 0
+    startTime: 0
+    vfxPrefab: {fileID: 0}
+    hapticAmplitude: 0
+    hapticDuration: 0
+  - id: sweeper_done
+    clips:
+    - {fileID: 8300000, guid: 2770b31c73974474835cf440f7435302, type: 3}
+    volume: 0.5
+    pitchVariation: 0
+    startTime: 0
+    vfxPrefab: {fileID: 0}
+    hapticAmplitude: 0
+    hapticDuration: 0
+  - id: sweeper_nothing
+    clips:
+    - {fileID: 8300000, guid: 235c6a88f8984f7fa06c159ebdc7dd9a, type: 3}
+    volume: 0.5
+    pitchVariation: 0
+    startTime: 0
+    vfxPrefab: {fileID: 0}
+    hapticAmplitude: 0
+    hapticDuration: 0
+  - id: sweeper_suck
+    clips:
+    - {fileID: 8300000, guid: 1d88da00f69e4863ba68cfb1d55f0e8f, type: 3}
+    volume: 0.5
+    pitchVariation: 0.07
+    startTime: 0
+    vfxPrefab: {fileID: 0}
+    hapticAmplitude: 0
+    hapticDuration: 0

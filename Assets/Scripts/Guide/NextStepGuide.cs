@@ -133,6 +133,7 @@ public class NextStepGuide : MonoBehaviour
 
     float nextScrapScan;
     GuideTarget trashTarget;
+    Dustpan dustpan;
 
     void HandleScraps()
     {
@@ -154,13 +155,16 @@ public class NextStepGuide : MonoBehaviour
 
             // light it only once it has come to rest (fell on the floor / the desk), not while held or flying
             Rigidbody rb = sc.GetComponent<Rigidbody>();
-            bool resting = rb == null || rb.IsSleeping();
+            // and not once it is swept into the dustpan
+            bool resting = rb == null || (rb.IsSleeping() && !FloorMess.IsPickedUp(rb));
             t.SetGuide(resting, 0f, 1f);
             if (resting) anyResting = true;
         }
 
         EnsureTrashTarget();
-        if (trashTarget != null) trashTarget.SetGuide(anyResting, 0f, 0.85f);
+        if (dustpan == null) dustpan = FindFirstObjectByType<Dustpan>();
+        bool fullDustpan = guideEnabled && dustpan != null && dustpan.HasPieces;
+        if (trashTarget != null) trashTarget.SetGuide(anyResting || fullDustpan, 0f, 0.85f);
     }
 
     GuideTarget MakeScrapTarget(GameObject sc)
