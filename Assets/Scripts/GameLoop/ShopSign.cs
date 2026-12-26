@@ -7,6 +7,8 @@ public class ShopSign : MonoBehaviour
 {
     public bool showsOpenInScene = true;   // the sign as it is placed in the scene is the one for an open shop (OPEN toward the street)
     public float flipDuration = 0.4f;
+    [Tooltip("While it turns, the sign comes this far away from the door, so it does not go through the glass")]
+    public float awayFromDoor = 0.17f;
 
     [Header("Sound (optional)")]
     public AudioClip flipSound;
@@ -17,10 +19,12 @@ public class ShopSign : MonoBehaviour
     public bool isOpen;
 
     Quaternion sceneRotation;
+    Vector3 scenePosition;
 
     void Awake()
     {
         sceneRotation = transform.localRotation;
+        scenePosition = transform.localPosition;
         isOpen = showsOpenInScene;
     }
 
@@ -34,6 +38,7 @@ public class ShopSign : MonoBehaviour
         if (instant)
         {
             transform.localRotation = target;
+            transform.localPosition = scenePosition;
         }
         else
         {
@@ -50,8 +55,10 @@ public class ShopSign : MonoBehaviour
         {
             t += Time.deltaTime / flipDuration;
             transform.localRotation = Quaternion.Slerp(start, target, Mathf.SmoothStep(0f, 1f, t));
+            transform.localPosition = scenePosition + Vector3.back * (awayFromDoor * Mathf.Sin(Mathf.PI * Mathf.Clamp01(t)));
             yield return null;
         }
         transform.localRotation = target;
+        transform.localPosition = scenePosition;
     }
 }

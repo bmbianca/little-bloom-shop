@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
-// The instant camera on the main desk.
+// The instant camera on the wrapping table.
 //
 // - Pick it up (Grip): the small screen on the back shows what the lens sees.
 // - Press the Trigger: flash, and the photo slides out of the slot and develops.
@@ -90,7 +90,7 @@ public class InstantCamera : MonoBehaviour
             return;
         }
 
-        // on the floor: back to the desk after a moment
+        // on the floor or in the bin: back to the table after a moment
         timeOnFloor = transform.position.y < 0.6f ? timeOnFloor + Time.deltaTime : 0f;
         if (timeOnFloor > 2f)
         {

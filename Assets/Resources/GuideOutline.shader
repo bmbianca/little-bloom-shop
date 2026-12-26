@@ -14,6 +14,7 @@ Shader "LittleBloom/GuideOutline"
         _Width ("Inner width (meters)", Float) = 0.006
         _Intensity ("Intensity", Float) = 1
         _RimPower ("Rim sharpness", Float) = 2.4
+        _RimStrength ("Rim strength (0 = only the aura around the object)", Range(0, 1)) = 1
     }
     CGINCLUDE
     #include "UnityCG.cginc"
@@ -24,6 +25,7 @@ Shader "LittleBloom/GuideOutline"
     float _Width;
     float _Intensity;
     float _RimPower;
+    float _RimStrength;
 
     struct appdata
     {
@@ -51,7 +53,7 @@ Shader "LittleBloom/GuideOutline"
         return o;
     }
 
-    float breathe (float phase) { return 0.82 + 0.18 * sin(_Time.y * 2.2 - phase); }
+    float breathe (float phase) { return 0.90 + 0.10 * sin(_Time.y * 1.6 - phase); }
 
     // t: 0 inner color, 1 outer color
     fixed3 ramp (float t)
@@ -70,22 +72,15 @@ Shader "LittleBloom/GuideOutline"
         v2f vert##ID (appdata v) { return grow(v, WIDTH); } \
         fixed4 frag##ID (v2f i) : SV_Target { return shadeHalo(T, ALPHA, PHASE); }
 
-    LAYER(15, 9.500, 1.000, 0.012, 3.50)
-    LAYER(14, 8.664, 0.933, 0.017, 3.27)
-    LAYER(13, 7.858, 0.867, 0.024, 3.03)
-    LAYER(12, 7.082, 0.800, 0.033, 2.80)
-    LAYER(11, 6.338, 0.733, 0.042, 2.57)
-    LAYER(10, 5.627, 0.667, 0.053, 2.33)
-    LAYER(9, 4.950, 0.600, 0.064, 2.10)
-    LAYER(8, 4.311, 0.533, 0.075, 1.87)
-    LAYER(7, 3.710, 0.467, 0.087, 1.63)
-    LAYER(6, 3.150, 0.400, 0.100, 1.40)
-    LAYER(5, 2.636, 0.333, 0.112, 1.17)
-    LAYER(4, 2.171, 0.267, 0.126, 0.93)
-    LAYER(3, 1.760, 0.200, 0.139, 0.70)
-    LAYER(2, 1.414, 0.133, 0.153, 0.47)
-    LAYER(1, 1.146, 0.067, 0.167, 0.23)
-    LAYER(0, 1.000, 0.000, 0.182, 0.00)
+
+    LAYER(7, 5.100, 1.000, 0.011, 2.10)
+    LAYER(6, 4.200, 0.857, 0.022, 1.80)
+    LAYER(5, 3.400, 0.714, 0.036, 1.50)
+    LAYER(4, 2.750, 0.571, 0.054, 1.20)
+    LAYER(3, 2.200, 0.429, 0.076, 0.90)
+    LAYER(2, 1.750, 0.286, 0.100, 0.60)
+    LAYER(1, 1.350, 0.143, 0.125, 0.30)
+    LAYER(0, 1.000, 0.000, 0.150, 0.00)
 
     // ---- rim on the object's own silhouette ----
     struct appdataRim
@@ -118,7 +113,7 @@ Shader "LittleBloom/GuideOutline"
     {
         float f = pow(1.0 - saturate(dot(normalize(i.worldView), normalize(i.worldNormal))), _RimPower);
         fixed3 col = lerp(_ColorMid.rgb, _Color.rgb, f);
-        float a = f * _Color.a * _Intensity * breathe(0.0);
+        float a = f * _Color.a * _Intensity * _RimStrength * breathe(0.0);
         return fixed4(col, saturate(a));
     }
     ENDCG
@@ -133,46 +128,6 @@ Shader "LittleBloom/GuideOutline"
         ZTest LEqual
         Blend SrcAlpha OneMinusSrcAlpha
 
-        Pass { Name "H15" CGPROGRAM
-            #pragma vertex vert15
-            #pragma fragment frag15
-            #pragma multi_compile_instancing
-        ENDCG }
-        Pass { Name "H14" CGPROGRAM
-            #pragma vertex vert14
-            #pragma fragment frag14
-            #pragma multi_compile_instancing
-        ENDCG }
-        Pass { Name "H13" CGPROGRAM
-            #pragma vertex vert13
-            #pragma fragment frag13
-            #pragma multi_compile_instancing
-        ENDCG }
-        Pass { Name "H12" CGPROGRAM
-            #pragma vertex vert12
-            #pragma fragment frag12
-            #pragma multi_compile_instancing
-        ENDCG }
-        Pass { Name "H11" CGPROGRAM
-            #pragma vertex vert11
-            #pragma fragment frag11
-            #pragma multi_compile_instancing
-        ENDCG }
-        Pass { Name "H10" CGPROGRAM
-            #pragma vertex vert10
-            #pragma fragment frag10
-            #pragma multi_compile_instancing
-        ENDCG }
-        Pass { Name "H9" CGPROGRAM
-            #pragma vertex vert9
-            #pragma fragment frag9
-            #pragma multi_compile_instancing
-        ENDCG }
-        Pass { Name "H8" CGPROGRAM
-            #pragma vertex vert8
-            #pragma fragment frag8
-            #pragma multi_compile_instancing
-        ENDCG }
         Pass { Name "H7" CGPROGRAM
             #pragma vertex vert7
             #pragma fragment frag7

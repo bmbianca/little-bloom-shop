@@ -71,6 +71,8 @@ public class GameLoop : MonoBehaviour
     List<string> todayResults = new List<string>();
     string notebookPage = "";
     bool waitingForPageTurn;
+    string workNote = "";
+    NextStepGuide guide;
 
     // true while the notepad page with the last order has to be turned
     public bool WaitingForPageTurn { get { return waitingForPageTurn; } }
@@ -141,7 +143,34 @@ public class GameLoop : MonoBehaviour
     void TakeOrder()
     {
         state = State.Working;
+        workNote = NextNote();
         ShowPage(OrderPage(true));
+    }
+
+    // While the player works, the last line on the page always says what comes next.
+    void Update()
+    {
+        if (state != State.Working) return;
+        string note = NextNote();
+        if (note == workNote) return;
+        workNote = note;
+        ShowPage(OrderPage(true));
+    }
+
+    string NextNote()
+    {
+        const string deliver = "Bring the finished bouquet to this desk and ring the bell.";
+        if (guide == null) guide = FindFirstObjectByType<NextStepGuide>();
+        if (guide == null || !guide.IsGuideOn) return deliver;
+
+        switch (guide.StepNow())
+        {
+            case "paper": return "Now choose a wrapping paper from the wall behind you.";
+            case "vase": return "Lay flowers on the paper. The book tells their meaning.";
+            case "flap": return "Add more flowers, or fold the paper over them.";
+            case "ribbon": return "Now tie it with a ribbon from the wall behind you.";
+            default: return deliver;
+        }
     }
 
     public void OnBellPressed()
@@ -391,7 +420,7 @@ public class GameLoop : MonoBehaviour
         {
             // with the stamp, the TAKEN mark is on the paper
             if (notepad == null || !notepad.HasStamp) page += "<color=#B03060><b>[ TAKEN ]</b></color>\n";
-            page += Small("Bring the finished bouquet to this desk and ring the bell.");
+            page += Small(workNote);
         }
         else if (notepad != null && notepad.HasStamp)
         {

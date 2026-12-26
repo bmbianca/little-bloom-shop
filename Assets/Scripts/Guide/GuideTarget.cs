@@ -14,6 +14,8 @@ public class GuideTarget : MonoBehaviour
 
     [Tooltip("sign, phone, notebook, paper, vase, flap, ribbon, bell, camera, scrap or trash")]
     public string stepId = "";
+    [Tooltip("Optional: the object that glows, if it is not this one (the paper roll, for its invisible handle)")]
+    public Transform glowOn;
     [Tooltip("On = this target lights itself (scraps, trash bin); the step guide does not control it")]
     public bool standalone = false;
 
@@ -89,6 +91,9 @@ public class GuideTarget : MonoBehaviour
     }
 
     // ---------- used by NextStepGuide ----------
+
+    public bool IsLit { get { return lit; } }
+    public Vector3 Center { get { return hasBounds ? bounds.center : (glowOn != null ? glowOn : transform).position; } }
 
     public void SetGuide(bool on, float boostAmount, float strengthAmount)
     {
@@ -182,18 +187,19 @@ public class GuideTarget : MonoBehaviour
         }
 
         // per-step strength:
-        //  - the shop sign hangs in front of a bright window, so it needs a bit more
+        //  - the shop sign has writing on it: a soft light only around the board, nothing over the letters
         //  - the wrapping paper and flaps are big flat surfaces, so they glow softer
         float gain = 1f;
-        if (stepId == "sign") gain = 1.25f;
-        else if (stepId == "paper" || stepId == "flap" || stepId == "ribbon") gain = 0.5f;
+        bool isSign = stepId == "sign";
+        if (isSign) gain = 0.8f;
+        else if (stepId == "paper" || stepId == "flap" || stepId == "ribbon") gain = 0.85f;
         else if (stepId == "scrap" || stepId == "trash") gain = 0.6f;
 
         // the outline
         if (outlineMaterial != null)
         {
             float width = glowWidth * Mathf.Clamp(distance, 0.7f, 3f);
-            width *= (0.85f + 0.3f * pulse) * (1f + Mathf.Lerp(0.9f, 0.2f, bigness) * boost) * power * Mathf.Lerp(1f, 0.3f, bigness) * gain;
+            width *= 0.7f * (0.95f + 0.1f * pulse) * (1f + Mathf.Lerp(0.3f, 0.1f, bigness) * boost) * power * Mathf.Lerp(1f, 0.6f, bigness) * gain;
 
             Color color = glowInner;
             color.a = fade * power;
@@ -201,11 +207,13 @@ public class GuideTarget : MonoBehaviour
             outlineMaterial.SetColor("_ColorMid", glowMid);
             outlineMaterial.SetColor("_ColorOuter", glowOuter);
             outlineMaterial.SetFloat("_Width", width);
-            outlineMaterial.SetFloat("_Intensity", (1f + Mathf.Lerp(0.7f, 0.15f, bigness) * boost) * Mathf.Lerp(0.8f, 1.1f, pulse) * Mathf.Lerp(1f, 0.28f, bigness) * gain);
+            outlineMaterial.SetFloat("_RimStrength", isSign ? 0f : 0.45f);
+            outlineMaterial.SetFloat("_Intensity", (1f + Mathf.Lerp(0.4f, 0.15f, bigness) * boost) * Mathf.Lerp(0.8f, 1f, pulse) * Mathf.Lerp(1f, 0.5f, bigness) * gain);
         }
 
         // the faint glow behind (it is the only hint if the outline shader is not available)
         float glowStrength = outlineSupported ? backGlow : Mathf.Max(backGlow, 0.25f);
+        if (outlineSupported) glowStrength = 0f;   // the thin aura is enough, and nothing covers the object
         if (glowStrength > 0f) DrawGlow(center, distance, glowStrength * Mathf.Lerp(1f, 0.08f, bigness) * gain, pulse, power);
         else if (glow != null && glow.gameObject.activeSelf) glow.gameObject.SetActive(false);
     }
@@ -216,7 +224,7 @@ public class GuideTarget : MonoBehaviour
         wanted.Clear();
         hasBounds = false;
 
-        Renderer[] all = GetComponentsInChildren<Renderer>(false);
+        Renderer[] all = (glowOn != null ? glowOn : transform).GetComponentsInChildren<Renderer>(false);
         for (int i = 0; i < all.Length; i++)
         {
             Renderer r = all[i];
@@ -260,6 +268,9 @@ public class GuideTarget : MonoBehaviour
 
         MeshFilter filter = r.GetComponent<MeshFilter>();
         if (filter == null || filter.sharedMesh == null) return false;
+
+        // the sign: only the board, not the string
+        if (stepId == "sign" && r.name == "String") return false;
 
         // vases: only the vase itself is outlined, never the flowers inside it
         if (stepId == "vase" && r.GetComponentInParent<FlowerItem>() != null) return false;

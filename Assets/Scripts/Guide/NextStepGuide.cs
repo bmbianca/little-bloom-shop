@@ -88,6 +88,14 @@ public class NextStepGuide : MonoBehaviour
     public void SetGuideEnabled(bool on) { guideEnabled = on; }
     public bool IsGuideOn { get { return guideEnabled; } }
 
+    // the main step at this very moment (also used for the note in the notebook)
+    public string StepNow()
+    {
+        string primary, secondary;
+        ComputeSteps(out primary, out secondary);
+        return primary;
+    }
+
     void Update()
     {
 #if ENABLE_INPUT_SYSTEM
@@ -172,9 +180,6 @@ public class NextStepGuide : MonoBehaviour
         GuideTarget t = sc.AddComponent<GuideTarget>();
         t.stepId = "scrap";
         t.standalone = true;
-        t.glowInner = new Color(0.85f, 0.95f, 1f);
-        t.glowMid = new Color(0.55f, 0.80f, 1f);
-        t.glowOuter = new Color(0.40f, 0.65f, 0.95f);
         t.glowWidth = 0.004f;
         t.backGlow = 0.05f;
         return t;
@@ -192,9 +197,6 @@ public class NextStepGuide : MonoBehaviour
             trashTarget = bin.gameObject.AddComponent<GuideTarget>();
             trashTarget.stepId = "trash";
             trashTarget.standalone = true;
-            trashTarget.glowInner = new Color(0.80f, 1f, 0.85f);
-            trashTarget.glowMid = new Color(0.45f, 0.85f, 0.55f);
-            trashTarget.glowOuter = new Color(0.30f, 0.70f, 0.45f);
             trashTarget.glowWidth = 0.005f;
         }
     }

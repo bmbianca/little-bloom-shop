@@ -12,6 +12,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Wall_Brass
+    second: {fileID: 2100000, guid: efa4280559d6c754b86337d65122094a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Wall_Bucket
     second: {fileID: 2100000, guid: d1cbd682302acd14ba65af91a5b33942, type: 2}
   - first:
@@ -42,23 +47,28 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Wall_Cream
+    second: {fileID: 2100000, guid: 44f9e4e4fecc41b42a19517e1d236c85, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Wall_Gift1
-    second: {fileID: 2100000, guid: fa6dcbaa87b4fd24c927b5fe87322002, type: 2}
+    second: {fileID: 2100000, guid: 847bcc54dec3a2e4588732e74482c335, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Wall_Gift2
-    second: {fileID: 2100000, guid: cdb6d115ae3f7104d9985394c54d7dd7, type: 2}
+    second: {fileID: 2100000, guid: d03074f5e96aa2d489a4916874f54b64, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Wall_Gift3
-    second: {fileID: 2100000, guid: 7bc878946a3f1c94c96c98ae34a1b5e4, type: 2}
+    second: {fileID: 2100000, guid: a54baf1a32c6f5b41ae4a322eeb02982, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Wall_GiftRibbon
-    second: {fileID: 2100000, guid: 9171e8f65abba1446a0ef184b717aa1e, type: 2}
+    second: {fileID: 2100000, guid: b722b69c3c8b7a44c903a58e12650acb, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -69,6 +79,16 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: Wall_LampShade
     second: {fileID: 2100000, guid: e62e12419bbec504a8a87eac49c1e455, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wall_Marble
+    second: {fileID: 2100000, guid: 456ab3c4fc01295488775f8e1db1d791, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wall_Oak
+    second: {fileID: 2100000, guid: 1edbc07fc6998834a9f967c6aa7ac873, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -89,6 +109,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: Wall_Rolled4
     second: {fileID: 2100000, guid: cc6fd49d254981246b9b69bbafbd1c42, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wall_Walnut
+    second: {fileID: 2100000, guid: ed7a8f1852c7d1c47a27ce4fc131716a, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
