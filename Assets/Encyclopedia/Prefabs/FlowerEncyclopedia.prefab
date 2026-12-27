@@ -118,7 +118,7 @@ Transform:
   m_GameObject: {fileID: 281750555351079081}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -0.079, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -143,8 +143,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.158, y: 0.042, z: 0.228}
-  m_Center: {x: -0.079, y: 0.021, z: 0}
+  m_Size: {x: 0.158, y: 0.026, z: 0.228}
+  m_Center: {x: 0, y: 0.013, z: 0}
 --- !u!114 &2384831316525022170
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -510,10 +510,6 @@ MonoBehaviour:
     colorName: Yellow
     page: {fileID: 2800000, guid: cbb08cfab87616e4da98ed2d8bbb9047, type: 3}
     lockedPage: {fileID: 2800000, guid: 282681db57763da47ac178a3ebf66292, type: 3}
-  - flowerName: Rose
-    colorName: White
-    page: {fileID: 2800000, guid: 684de5f7ed6d1bc46b18635923fa697f, type: 3}
-    lockedPage: {fileID: 2800000, guid: fa6b88257b451db4aa8ff322465f8aea, type: 3}
   - flowerName: Lily
     colorName: Pink
     page: {fileID: 2800000, guid: 7ad12c5ce8aa57f41aebb866b0e5b706, type: 3}
@@ -573,6 +569,18 @@ MonoBehaviour:
   - flowerName: Daisy
     colorName: White
     page: {fileID: 2800000, guid: 5bbcd3cd7da641718d92a8a538344aa9, type: 3}
+    lockedPage: {fileID: 2800000, guid: cf5b1702b0ed3614abdcd1434669758b, type: 3}
+  - flowerName: Tulip
+    colorName: Red
+    page: {fileID: 2800000, guid: b3a5b4a0ac69569ebd26bb08498d9fed, type: 3}
+    lockedPage: {fileID: 2800000, guid: cf5b1702b0ed3614abdcd1434669758b, type: 3}
+  - flowerName: Tulip
+    colorName: Yellow
+    page: {fileID: 2800000, guid: d61c5dd22bed58d59e3eec03a261e1d4, type: 3}
+    lockedPage: {fileID: 2800000, guid: cf5b1702b0ed3614abdcd1434669758b, type: 3}
+  - flowerName: Tulip
+    colorName: White
+    page: {fileID: 2800000, guid: 414deeeaddde5a3db9de24a9655365d4, type: 3}
     lockedPage: {fileID: 2800000, guid: cf5b1702b0ed3614abdcd1434669758b, type: 3}
   insideCover: {fileID: 2800000, guid: 74c60eabad60623499da46f99b9455d4, type: 3}
   blankPage: {fileID: 2800000, guid: 92311d19d70325742b70b3927c708be9, type: 3}
@@ -904,7 +912,7 @@ Transform:
   m_GameObject: {fileID: 4056703228172302031}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0.079, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -929,8 +937,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.158, y: 0.042, z: 0.228}
-  m_Center: {x: 0.079, y: 0.021, z: 0}
+  m_Size: {x: 0.158, y: 0.026, z: 0.228}
+  m_Center: {x: 0, y: 0.013, z: 0}
 --- !u!114 &4610925815415871456
 MonoBehaviour:
   m_ObjectHideFlags: 0

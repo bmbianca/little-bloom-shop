@@ -84,6 +84,14 @@ public class FlowerEncyclopedia : MonoBehaviour
         return entries[index];
     }
 
+    // true while the real picture of the entry is on that page (not its locked picture)
+    public bool IsShowing(Renderer page, Entry entry)
+    {
+        if (page == null || entry == null || entry.page == null) return false;
+        page.GetPropertyBlock(block);
+        return block.GetTexture(MainTex) == entry.page;
+    }
+
     const int Columns = 28;
     const int Rows = 8;
     static readonly int MainTex = Shader.PropertyToID("_MainTex");
