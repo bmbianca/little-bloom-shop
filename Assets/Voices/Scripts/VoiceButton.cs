@@ -6,7 +6,7 @@ using UnityEngine.XR.Interaction.Toolkit.Interactables;
 // The small speaker on a notepad page or on a page of the book.
 // Press it (Grip) to hear the page read aloud, press it again to stop.
 // While the hand is on the speaker, the page under it does not react
-// (so pressing the speaker does not turn the page too).
+// (so pressing the speaker does not turn the page too), see blockNeighbours.
 public class VoiceButton : MonoBehaviour
 {
     public System.Action onPressed;
@@ -14,8 +14,12 @@ public class VoiceButton : MonoBehaviour
     [Tooltip("True while its voice is playing: the speaker pulses a little")]
     public bool playing;
 
+    [Tooltip("Switches off the page under the speaker while the hand is on it")]
+    public bool blockNeighbours = true;
+
     Transform icon;
     SpriteRenderer iconRenderer;
+    BoxCollider box;
     XRSimpleInteractable interactable;
     Transform blockRoot;
     readonly List<XRBaseInteractable> blocked = new List<XRBaseInteractable>();
@@ -71,7 +75,7 @@ public class VoiceButton : MonoBehaviour
         icon = picture.transform;
 
         // the part the hand touches is a little bigger than the picture and sticks out of the page
-        BoxCollider box = gameObject.AddComponent<BoxCollider>();
+        box = gameObject.AddComponent<BoxCollider>();
         box.size = new Vector3(size * 1.5f, size * 1.5f, 0.02f);
         box.center = new Vector3(0f, 0f, -0.008f);
 
@@ -104,6 +108,15 @@ public class VoiceButton : MonoBehaviour
         if (onPressed != null) onPressed();
     }
 
+    // Changes the part the hand touches (in meters).
+    // area:   width, height on the page, and how far it rises above the page
+    // offset: moves it on the page, the picture stays where it is
+    public void SetTouchArea(Vector3 area, Vector2 offset)
+    {
+        box.size = area;
+        box.center = new Vector3(offset.x, offset.y, -area.z * 0.5f);
+    }
+
     public void SetVisible(bool visible)
     {
         if (gameObject.activeSelf != visible) gameObject.SetActive(visible);
@@ -121,7 +134,7 @@ public class VoiceButton : MonoBehaviour
 
     void OnHoverEnter(HoverEnterEventArgs args)
     {
-        if (blockRoot == null || blocked.Count > 0) return;
+        if (!blockNeighbours || blockRoot == null || blocked.Count > 0) return;
         foreach (XRBaseInteractable other in blockRoot.GetComponentsInChildren<XRBaseInteractable>())
         {
             if (other == interactable || !other.enabled || other.isSelected) continue;
